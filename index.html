@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>nasteklo — три направления</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css?v=2">
+<style>
+:root{--bg:#f4f2ee;--ink:#17161a;--line:#17161a;--muted:#77737d;--body:"Manrope",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace;--laser:#00c86a;--read:#7a5cff;--glass-bg:rgba(255,255,255,.4);--glass-edge:rgba(0,0,0,.12)}
+header{padding:80px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+header h1{font:500 clamp(44px,6.4vw,92px)/.95 var(--body);letter-spacing:-.04em}
+header p{font-size:18px;max-width:520px}
+.mono{font:400 12px/1.5 var(--mono);color:var(--muted)}
+@media (max-width:860px){header{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:30px 0 60px}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:18px}
+.card .orb{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .orb{transform:scale(.97) rotate(-4deg)}
+.card .orb .disc{width:74%}
+.card h2{font:500 34px/1 var(--body);letter-spacing:-.03em;display:flex;gap:12px;align-items:baseline}
+.card h2 span{font:400 13px var(--mono);color:var(--muted)}
+.card p{color:#3c3a40}
+.card .go{font:500 14px var(--body);margin-top:auto}
+.oa{background:#fff;border:1px solid #ddd}
+.ob{background:radial-gradient(70% 70% at 50% 20%,#24242b,#09090b)}
+.oc{background:#ece7dc}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.brief{display:grid;grid-template-columns:240px 1fr;gap:30px;border-top:1px solid var(--line);padding:40px 0}
+.brief ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
+.brief li{padding-left:22px;position:relative}
+.brief li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;border:1px solid var(--ink)}
+@media (max-width:860px){.brief{grid-template-columns:1fr}.brief ul{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:30px 0 110px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><span class="mono">nasteklo.ru · этап 1 · визуальный язык · декабрь 2026</span><h1 style="margin-top:16px">Три направления для&nbsp;стекла</h1></div>
+    <p>В каждом варианте: фрагменты брендбука (знак, цвет, шрифт, графика, диск и коробка) и несколько блоков сайта — первый экран, лента, объект, технология, событие. Блоки живые: прокручивайте, водите курсором.</p>
+  </header>
+
+  <section class="cards">
+    <a class="card" href="a.html">
+      <div class="orb oa"><div class="disc" data-spin="0.05" data-disc='{"stroke":"#111","texture":"pale","hubFill":"#fff","strokeW":0.5,"ticks":true,"sectors":[{"type":"iri","a0":20,"a1":100},{"type":"img","src":"img/earthrise.jpg","a0":120,"a1":170},{"type":"iri","a0":190,"a1":270},{"type":"img","src":"img/monet-sunrise.jpg","a0":290,"a1":345}]}'></div></div>
+      <h2>Луч <span>A</span></h2>
+      <p>Белая галерея и тонкая линия. Цвет даёт только свет: радуга в секторах и два луча в знаке. Матовые стеклянные пластины, линза искажает текст. Ближе всего к ГЭС-2.</p>
+      <span class="go">Смотреть →</span>
+    </a>
+    <a class="card" href="b.html">
+      <div class="orb ob"><div class="disc" data-spin="-0.05" data-disc='{"stroke":"rgba(255,255,255,.5)","texture":"vivid","glass":"#0e0e12","hubFill":"#050507","strokeW":0.4,"sectors":[{"type":"iri","a0":45,"a1":135},{"type":"iri","a0":225,"a1":315}]}'></div></div>
+      <h2>Витрина <span>B</span></h2>
+      <p>Тёмный музейный зал, как на фотографиях дисков. Курсор работает как фонарик и проявляет радугу. Тексты лежат на табличках из дымчатого стекла, заголовки набраны антиквой.</p>
+      <span class="go">Смотреть →</span>
+    </a>
+    <a class="card" href="c.html">
+      <div class="orb oc"><div class="disc" data-spin="0.06" data-disc='{"strokeW":0,"glass":"#1f3fd6","hubFill":"#ece7dc","sectors":[{"type":"fill","color":"#151515","a0":30,"a1":80,"edge":false},{"type":"img","src":"img/earth-apollo17.jpg","a0":120,"a1":170,"edge":false},{"type":"fill","color":"#13b65c","a0":220,"a1":240,"edge":false},{"type":"lines","a0":270,"a1":330,"color":"#ece7dc","edge":false}]}'></div></div>
+      <h2>Конструктор <span>C</span></h2>
+      <p>Супрематизм по синему референсу: круги, сектора, дыры и полосы, плоский плотный цвет. Пластины из прозрачного стекла сильно преломляют и слегка повёрнуты. Самый смелый вариант.</p>
+      <span class="go">Смотреть →</span>
+    </a>
+  </section>
+
+  <section class="brief">
+    <div class="mono">Что общее у всех трёх — из пожеланий</div>
+    <ul>
+      <li>Сайт — лента с прокруткой, не набор страниц-коробок</li>
+      <li>На первом плане тексты на полупрозрачных стеклянных пластинах</li>
+      <li>За ними диски с секторами, в секторах — картинки по теме текста</li>
+      <li>Диски вращаются и двигаются при прокрутке</li>
+      <li>Стекло искажает текст под собой</li>
+      <li>Минимум прямоугольников: круги, дыры, сектора, линии, точки</li>
+      <li>Знак — тарелка с палочками: зелёный луч записи, фиолетовый свет чтения</li>
+      <li>Логотип справа вверху</li>
+    </ul>
+  </section>
+  <section class="brief">
+    <div class="mono">Что важно знать</div>
+    <ul>
+      <li>Название и знаки — рабочие, финальный нейминг ещё обсуждаем</li>
+      <li>Тексты — черновики по присланным материалам, факты сверим</li>
+      <li>Варианты можно смешивать: например, знак из C и подача из A</li>
+      <li>Эффект преломления стекла лучше всего виден в Chrome и Яндекс Браузере; в Safari — мягкое размытие</li>
+    </ul>
+  </section>
+
+  <footer><span class="mono">Изображения: фото дисков — материалы заказчика; Моне, Apollo 8 и 17, «Столпы творения» (NASA/ESA) — общественное достояние; микроснимки — PhotoniX, 2023, CC BY 4.0. Концепт, не для публикации.</span></footer>
+</div>
+<script src="assets/disc.js?v=2"></script>
+</body>
+</html>

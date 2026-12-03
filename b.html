@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>nasteklo — вариант B «Витрина»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css?v=2">
+<style>
+:root{
+  --bg:#09090b;--ink:#ecebe6;--line:rgba(236,235,230,.55);--muted:#8d8b93;--soft:#141417;
+  --laser:#22ff8a;--read:#8f6bff;
+  --glass-bg:rgba(28,28,34,.38);--glass-edge:rgba(255,255,255,.16);--glass-blur:22px;--glass-sat:1.8;
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.05),0 40px 80px -30px rgba(0,0,0,.8);
+  --display:"Cormorant",Georgia,serif;--body:"Manrope",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --plate-r:26px;--screw:rgba(255,255,255,.5);
+}
+body{font-size:16px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:.95;letter-spacing:-.01em}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.iri-text{background:linear-gradient(100deg,#ff8ad8,#ffd36e 25%,#6dffb5 45%,#6ecbff 65%,#b58cff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* обложка */
+.cover{padding:120px 0 80px;text-align:center;position:relative}
+.cover h1{font-size:clamp(80px,13vw,200px);font-style:italic}
+.cover p{max-width:640px;margin:26px auto 0;font-size:18px;color:#c9c7c2}
+.cover .kw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.cover .chip{color:var(--muted)}
+
+/* брендбук */
+.bb{padding:40px 0 100px}
+.bb h2{font-size:clamp(46px,6vw,84px);font-style:italic}
+.bb-sec{padding:50px 0;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:200px 1fr;gap:32px}
+@media (max-width:860px){.bb-sec{grid-template-columns:1fr}}
+.logos{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px}
+.lt{border-radius:28px;background:var(--soft);min-height:300px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden}
+.lt.light{background:#ecebe6;color:#09090b}
+.lt .mono{position:absolute;left:20px;bottom:18px}
+@media (max-width:860px){.logos{grid-template-columns:1fr}}
+.lockup{display:flex;align-items:center;gap:20px}
+.lockup .word{font:italic 500 64px/1 var(--display);letter-spacing:-.01em}
+.markB{width:120px;height:120px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:28px;overflow:hidden;min-height:260px}
+.palette div{padding:18px;display:flex;flex-direction:column;justify-content:flex-end;font:500 11px/1.5 var(--mono)}
+@media (max-width:860px){.palette{grid-template-columns:1fr 1fr}}
+.type{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end}
+.type .big{font:italic 400 150px/.85 var(--display)}
+.type .row{border-top:1px solid rgba(255,255,255,.12);padding:14px 0;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+@media (max-width:860px){.type{grid-template-columns:1fr}.type .big{font-size:96px}}
+.els{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.el{border-radius:28px;background:var(--soft);aspect-ratio:1/1.05;position:relative;overflow:hidden;display:grid;place-items:center}
+.el .mono{position:absolute;left:20px;bottom:18px}
+@media (max-width:860px){.els{grid-template-columns:1fr}}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.app{border-radius:28px;background:radial-gradient(120% 80% at 50% 0%,#24242b,#0d0d10 70%);min-height:500px;position:relative;display:grid;place-items:center;overflow:hidden}
+.app>.mono{position:absolute;left:24px;top:22px}
+@media (max-width:860px){.apps{grid-template-columns:1fr}}
+.print{width:min(360px,78%);position:relative}
+.print .lab{position:absolute;left:50%;top:7%;transform:translateX(-50%);width:38%;text-align:center;color:#ecebe6}
+.print .lab b{display:block;font:italic 500 15px/1 var(--display);margin:4px 0}
+.print .lab span{font:500 6px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.print canvas{width:22px;margin:5px auto 0}
+.case{width:min(360px,80%);aspect-ratio:1;border-radius:18px;background:linear-gradient(145deg,#1b1b20,#0c0c0f);box-shadow:0 50px 70px -40px #000,inset 0 1px 0 rgba(255,255,255,.08);position:relative;display:grid;place-items:center}
+.case .well{width:78%;aspect-ratio:1;border-radius:50%;background:#050507;box-shadow:inset 0 10px 30px #000,0 1px 0 rgba(255,255,255,.06);display:grid;place-items:center}
+.case .well .disc{width:90%}
+.case .stamp{position:absolute;left:22px;bottom:18px;font:italic 500 22px/1 var(--display)}
+.case .no{position:absolute;right:20px;top:18px}
+
+/* ---------- САЙТ ---------- */
+.site-label{padding:70px 0 26px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12)}
+.site-label h2{font-size:clamp(46px,6vw,84px);font-style:italic}
+.site{position:relative;overflow:hidden}
+.nav{position:absolute;z-index:6;left:0;right:0;top:0;padding:24px 0}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.nav ul{display:flex;gap:26px;list-style:none;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.nav a{text-decoration:none;opacity:.75}.nav a:hover{opacity:1}
+.nav .lockup .word{font-size:32px}
+
+/* герой: тёмный диск, радугу проявляет свет курсора */
+.hero{position:relative;height:980px;display:grid;place-items:center;overflow:hidden;--mx:58%;--my:40%;
+  background:radial-gradient(60% 50% at 50% -10%,rgba(255,255,255,.10),transparent 70%)}
+.hero .stack{position:absolute;width:min(900px,92vw);left:50%;top:50%;translate:-50% -46%}
+.hero .stack .disc{position:absolute;inset:0;width:100%}
+.hero .stack .lit{-webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,#000 8%,rgba(0,0,0,.35) 22%,transparent 34%);mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,#000 8%,rgba(0,0,0,.35) 22%,transparent 34%)}
+.hero .stack .sizer{aspect-ratio:1}
+.hero .title{position:relative;z-index:3;text-align:center;padding:40px 54px 46px;max-width:720px;margin-top:240px}
+.hero .title h3{font-size:clamp(64px,9vw,128px);font-style:italic;line-height:.9}
+.hero .title p{margin-top:18px;color:#c9c7c2;font-size:17px}
+.hero .hint{position:absolute;bottom:26px;left:50%;translate:-50% 0;z-index:3}
+.torch{position:absolute;z-index:2;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 30px 10px rgba(180,160,255,.6);left:var(--mx);top:var(--my);translate:-50% -50%;pointer-events:none;opacity:.8}
+
+/* лента: таблички-этикетки как в музее */
+.feed{padding:120px 0 60px;position:relative}
+.feed .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:50px}
+.feed .head h3{font-size:clamp(56px,8vw,110px);font-style:italic}
+.exhibit{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:640px;margin-bottom:30px}
+.exhibit .disc{width:620px;max-width:110%;justify-self:center}
+.exhibit .plate{max-width:470px;margin-left:-160px;z-index:2}
+.exhibit:nth-child(even) .disc{order:2}
+.exhibit:nth-child(even) .plate{margin-left:0;margin-right:-160px;justify-self:end}
+.exhibit .plate h4{font:italic 400 40px/1 var(--display);margin:16px 0 14px}
+.exhibit .plate p{color:#c9c7c2;font-size:15.5px}
+.exhibit .plate .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.exhibit .plate .meta span{font:500 10.5px/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.exhibit .plate .meta b{display:block;color:var(--ink);font-weight:500}
+@media (max-width:860px){.exhibit{grid-template-columns:1fr}.exhibit .plate,.exhibit:nth-child(even) .plate{margin:-200px 0 0}.exhibit:nth-child(even) .disc{order:0}}
+
+/* витрина объекта */
+.vitrine{position:relative;padding:120px 0;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.vitrine .photo{aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative}
+.vitrine .photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) contrast(1.1) brightness(.9)}
+.vitrine .photo::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 120px 40px #09090b}
+.vitrine h3{font-size:clamp(56px,7vw,100px);font-style:italic}
+.vitrine ul{list-style:none;margin-top:30px;border-top:1px solid rgba(255,255,255,.12)}
+.vitrine li{display:grid;grid-template-columns:44px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);align-items:baseline}
+.vitrine li i{font:italic 400 28px/1 var(--display);color:var(--muted)}
+.vitrine li b{font:italic 400 28px/1 var(--display)}
+.vitrine li span{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right}
+@media (max-width:860px){.vitrine{grid-template-columns:1fr}}
+
+/* технология: спектр */
+.spectrum{position:relative;padding:140px 0;overflow:hidden}
+.spectrum .band{position:absolute;left:-5%;right:-5%;top:60%;height:240px;translate:0 -50%;background:url(img/07-rings-and-spectrum.jpg) 85% 50%/160% auto;opacity:.45;filter:blur(1px) saturate(1.2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.spectrum .wrap{position:relative;z-index:2}
+.spectrum h3{font-size:clamp(56px,8vw,110px);font-style:italic;max-width:8em}
+.spectrum .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:180px}
+.spectrum .plate{padding:24px 24px 28px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.spectrum .plate b{font:italic 400 64px/1 var(--display)}
+.spectrum .plate span{font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#c9c7c2}
+@media (max-width:860px){.spectrum .nums{grid-template-columns:1fr 1fr}}
+
+.event{padding:140px 0;text-align:center;position:relative}
+.event .disc{width:520px;max-width:90%;margin:0 auto -330px;opacity:.9}
+.event .plate{position:relative;max-width:640px;margin:0 auto;padding:44px 40px 46px}
+.event .when{font:italic 400 clamp(56px,8vw,104px)/.9 var(--display)}
+.event p{color:#c9c7c2;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:14px 24px;border-radius:999px;background:#ecebe6;color:#09090b;text-decoration:none;font:500 14px/1 var(--body)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:#0c9d52}
+.foot{border-top:1px solid rgba(255,255,255,.12);padding:40px 0 120px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+@media (max-width:640px){.nav ul{display:none}.nav .wrap,.nav{justify-content:flex-end}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="refract" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <defs>
+    <linearGradient id="iriB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8ad8"/><stop offset=".3" stop-color="#ffd36e"/><stop offset=".5" stop-color="#6dffb5"/><stop offset=".72" stop-color="#6ecbff"/><stop offset="1" stop-color="#b58cff"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <symbol id="markB" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="46" fill="#17171c" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
+    <path d="M60 60 L92.5 27.5 A46 46 0 0 1 104 72 Z" fill="url(#iriB)" opacity=".95"/>
+    <path d="M60 60 L27.5 92.5 A46 46 0 0 1 16 48 Z" fill="url(#iriB)" opacity=".75"/>
+    <circle cx="60" cy="60" r="17" fill="#050507" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+    <circle cx="60" cy="60" r="6.5" fill="none" stroke="#ecebe6" stroke-width="1.6"/>
+    <line x1="4" y1="38" x2="116" y2="14" stroke="#22ff8a" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
+    <line x1="10" y1="50" x2="118" y2="27" stroke="#8f6bff" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
+  </symbol>
+  <symbol id="markBmono" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <path d="M60 60 L92.5 27.5 A46 46 0 0 1 104 72 Z" fill="currentColor"/>
+    <path d="M60 60 L27.5 92.5 A46 46 0 0 1 16 48 Z" fill="currentColor" opacity=".55"/>
+    <circle cx="60" cy="60" r="17" fill="#ecebe6" stroke="currentColor" stroke-width="2.4"/>
+    <circle cx="60" cy="60" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <line x1="4" y1="38" x2="116" y2="14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="10" y1="50" x2="118" y2="27" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<nav class="concept-bar" aria-label="Варианты"><a href="index.html">Все</a><a href="a.html">A · Луч</a><a class="on" href="b.html">B · Витрина</a><a href="c.html">C · Конструктор</a></nav>
+
+<section class="wrap cover">
+  <span class="chip" style="color:var(--muted)">Вариант B</span>
+  <h1 style="margin-top:18px">Витри<span class="iri-text">на</span></h1>
+  <p>Тёмный музейный зал, как на фотографиях дисков. Стекло почти не видно, пока на него не упадёт свет. Тогда проявляется радуга записи. Сайт работает так же: курсор становится фонариком, тексты лежат на табличках из дымчатого стекла, как этикетки к экспонатам.</p>
+  <div class="kw"><span class="chip">темнота и свет</span><span class="chip">музейная этикетка</span><span class="chip">радуга только в луче</span><span class="chip">антиква</span></div>
+</section>
+
+<section class="wrap bb">
+  <h2>Фрагменты брендбука</h2>
+
+  <div class="bb-sec" style="margin-top:30px">
+    <div class="mono">01 — Логотип</div>
+    <div>
+      <div class="logos">
+        <div class="lt"><div class="lockup"><svg class="markB"><use href="#markB"/></svg><span class="word">настекло</span></div><span class="mono">Основной · на тёмном</span></div>
+        <div class="lt"><svg class="markB" style="width:150px;height:150px"><use href="#markB"/></svg><span class="mono">Знак</span></div>
+        <div class="lt light"><svg class="markB" style="width:150px;height:150px;color:#09090b"><use href="#markBmono"/></svg><span class="mono">Одноцветный · гравировка</span></div>
+      </div>
+      <p style="margin-top:22px;max-width:720px;color:#c9c7c2">Тарелка — это тёмный диск с двумя вырезанными секторами, точно как у настоящих дисков. Зелёная палочка — луч записи, фиолетовая — свет чтения. Оба светятся. Одноцветную версию можно гравировать на коробке и подставке. Слово набрано по-русски: <i>настекло</i> читается и как адрес, и как «на стекле».</p>
+    </div>
+  </div>
+
+  <div class="bb-sec">
+    <div class="mono">02 — Цвет</div>
+    <div>
+      <div class="palette">
+        <div style="background:#09090b;border:1px solid rgba(255,255,255,.1)">Ночь<br>#09090B</div>
+        <div style="background:#1c1c22">Дым<br>#1C1C22</div>
+        <div style="background:#ecebe6;color:#09090b">Свет<br>#ECEBE6</div>
+        <div style="background:#22ff8a;color:#09090b">Луч записи<br>#22FF8A</div>
+        <div style="background:#8f6bff">Свет чтения<br>#8F6BFF</div>
+      </div>
+      <div style="height:70px;border-radius:999px;margin-top:16px" id="iriBar"></div>
+      <p class="mono" style="margin-top:14px;text-transform:none">Радуга — не цвет бренда, а свет. Появляется только на изображениях дисков и в бликах.</p>
+    </div>
+  </div>
+
+  <div class="bb-sec">
+    <div class="mono">03 — Шрифт</div>
+    <div class="type">
+      <div class="big">Свет<br><span class="iri-text">и тень</span></div>
+      <div>
+        <div class="row"><span style="font:italic 400 44px/1 var(--display)">Заголовок</span><span class="mono">Cormorant italic</span></div>
+        <div class="row"><span style="font:500 16px var(--body)">Основной текст новостей и описаний</span><span class="mono">Manrope</span></div>
+        <div class="row"><span class="mono" style="color:var(--ink)">Инв. № 0042 · 1926</span><span class="mono">JetBrains Mono</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bb-sec">
+    <div class="mono">04 — Элементы</div>
+    <div class="els">
+      <div class="el"><div class="disc" style="width:72%" data-spin="0.05" data-disc='{"strokeW":0.5,"sectors":[{"type":"iri","a0":40,"a1":140},{"type":"iri","a0":220,"a1":320}]}'></div><span class="mono">Сектор записи</span></div>
+      <div class="el" style="background:url(img/monet-sunrise.jpg) center/cover"><div class="plate" style="width:64%;padding:22px"><span class="mono" style="color:#ddd">Этикетка</span><div style="font:italic 400 26px/1 var(--display);margin-top:10px">Дымчатое стекло</div></div><span class="mono" style="color:#fff">Табличка</span></div>
+      <div class="el"><canvas class="matrix" width="250" height="250" data-n="25" data-color="#ecebe6" style="width:46%;opacity:.85"></canvas><div class="beam" style="width:130%;left:-15%;top:44%;transform:rotate(-12deg)"></div><span class="mono">QR-код и луч</span></div>
+    </div>
+  </div>
+
+  <div class="bb-sec">
+    <div class="mono">05 — Носители</div>
+    <div class="apps">
+      <div class="app"><span class="mono">Диск Ø 120 мм</span>
+        <div class="print">
+          <div class="disc" data-spin="0" data-idle="0" data-disc='{"strokeW":0.5,"sectors":[{"type":"fill","color":"#0b0b0e","a0":-45,"a1":45},{"type":"iri","a0":45,"a1":135},{"type":"fill","color":"#141418","a0":135,"a1":225},{"type":"iri","a0":225,"a1":315}]}'></div>
+          <div class="lab"><svg width="26" height="26"><use href="#markB"/></svg><b>Вид на Нотр-Дам</b><span>цифровая копия картины<br>К. Кузнецова · 1926</span><canvas class="matrix" width="100" height="100" data-n="21" data-color="#ecebe6"></canvas></div>
+        </div>
+      </div>
+      <div class="app"><span class="mono">Футляр · тёмный, с углублением</span>
+        <div class="case"><div class="well"><div class="disc" data-spin="0.03" data-disc='{"strokeW":0.45,"sectors":[{"type":"iri","a0":45,"a1":135},{"type":"iri","a0":225,"a1":315}]}'></div></div><span class="stamp">настекло</span><span class="no mono">№ 0042</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap site-label"><h2>Блоки сайта</h2><span class="mono" style="text-transform:none">На первом экране курсор — фонарик: им можно «осветить» диск.</span></div>
+
+<div class="site">
+  <header class="nav"><div class="wrap">
+    <ul><li><a href="#">Экспонаты</a></li><li><a href="#">Лента</a></li><li><a href="#">Технология</a></li><li><a href="#">События</a></li></ul>
+    <div class="lockup"><svg width="54" height="54"><use href="#markB"/></svg><span class="word">настекло</span></div>
+  </div></header>
+
+  <section class="hero" id="hero">
+    <div class="stack">
+      <div class="sizer"></div>
+      <div class="disc" data-spin="0.06" data-idle="2" data-disc='{"stroke":"rgba(255,255,255,.35)","glass":"#0e0e12","hubFill":"#050507","strokeW":0.4,"sectors":[{"type":"fill","color":"#121216","a0":20,"a1":110},{"type":"fill","color":"#121216","a0":125,"a1":180},{"type":"fill","color":"#121216","a0":200,"a1":290},{"type":"fill","color":"#121216","a0":305,"a1":350}]}'></div>
+      <div class="disc lit" data-spin="0.06" data-idle="2" data-disc='{"stroke":"rgba(255,255,255,.6)","glass":"none","hubFill":"none","strokeW":0.4,"texture":"vivid","sectors":[{"type":"iri","a0":20,"a1":110},{"type":"img","src":"img/pillars.jpg","a0":125,"a1":180},{"type":"iri","a0":200,"a1":290},{"type":"img","src":"img/monet-sunrise.jpg","a0":305,"a1":350}]}'></div>
+    </div>
+    <div class="torch"></div>
+    <div class="plate refract title">
+      <h3>Стекло <span class="iri-text">помнит</span></h3>
+      <p>Арт-объекты, подарки и инсталляции. Лазер записывает в кварце изображения и данные, а свет делает их видимыми.</p>
+    </div>
+    <span class="hint mono">Проведите курсором по диску ↑</span>
+  </section>
+
+  <section class="wrap feed">
+    <div class="head"><h3>Лента</h3><span class="mono">Все записи →</span></div>
+    <article class="exhibit reveal">
+      <div class="disc" data-spin="0.08" data-angle="30" data-disc='{"stroke":"rgba(255,255,255,.45)","glass":"#0e0e12","hubFill":"#050507","strokeW":0.4,"texture":"vivid","sectors":[{"type":"img","src":"img/monet-parliament.jpg","a0":330,"a1":60},{"type":"iri","a0":75,"a1":160},{"type":"img","src":"img/disc-front.jpg","a0":175,"a1":250},{"type":"dots","a0":262,"a1":315,"color":"rgba(255,255,255,.7)"}]}'></div>
+      <div class="plate"><span class="mono">Экспонат · 28.11.2026</span><h4>Картина Константина Кузнецова записана в стекле</h4><p>«Вид на Нотр-Дам и остров Сите в закатном освещении», 1926. Цифровая копия, портрет художника и QR-код — на одном диске, вместе с Фондом Константина Кузнецова.</p>
+        <div class="meta"><span>Материал<b>Кварцевое стекло</b></span><span>Партнёр<b>Фонд К. Кузнецова</b></span></div></div>
+    </article>
+    <article class="exhibit reveal">
+      <div class="disc" data-spin="-0.07" data-angle="-20" data-disc='{"stroke":"rgba(255,255,255,.45)","glass":"#0e0e12","hubFill":"#050507","strokeW":0.4,"texture":"vivid","sectors":[{"type":"img","src":"img/disc-rainbow.jpg","a0":300,"a1":40},{"type":"iri","a0":55,"a1":150},{"type":"lines","a0":165,"a1":215,"color":"rgba(255,255,255,.6)"},{"type":"iri","a0":230,"a1":285}]}'></div>
+      <div class="plate"><span class="mono">Экспонат · 14.11.2026</span><h4>Страницы истории отечественной микроэлектроники</h4><p>Диск, посвящённый А. Ф. Иоффе и А. И. Шокину. Сделан вместе с РХТУ им. Д. И. Менделеева и Фондом перспективных исследований.</p>
+        <div class="meta"><span>Серия<b>История науки</b></span><span>Тираж<b>ограниченный</b></span></div></div>
+    </article>
+    <article class="exhibit reveal">
+      <div class="disc" data-spin="0.06" data-angle="80" data-disc='{"stroke":"rgba(255,255,255,.45)","glass":"#0e0e12","hubFill":"#050507","strokeW":0.4,"texture":"vivid","sectors":[{"type":"img","src":"img/earthrise.jpg","a0":0,"a1":120},{"type":"iri","a0":135,"a1":215},{"type":"img","src":"img/pillars.jpg","a0":230,"a1":345}]}'></div>
+      <div class="plate"><span class="mono">Скоро · космос</span><h4>Послание, которое переживёт нас</h4><p>Серия про космос: снимки Земли и далёких туманностей. Свет, который летел миллионы лет, — в стекле, которое пролежит ещё миллиард.</p>
+        <div class="meta"><span>Старт<b>весна 2027</b></span><span>Формат<b>диск + футляр</b></span></div></div>
+    </article>
+  </section>
+
+  <section class="wrap vitrine">
+    <div class="photo reveal"><img src="img/cloche.jpg" alt="Диск под стеклянным колпаком на подставке с подсветкой"></div>
+    <div>
+      <span class="mono">Экспонат</span>
+      <h3 style="margin-top:16px">Не сувенир, а&nbsp;экспонат</h3>
+      <p style="margin-top:20px;color:#c9c7c2;max-width:460px">Диск полируют со всех сторон и ставят под стеклянный колпак на подставку со светом. Его можно поставить в кабинете, подарить или собрать из нескольких дисков инсталляцию.</p>
+      <ul>
+        <li><i>I</i><b>Сувенир</b><span>в футляре</span></li>
+        <li><i>II</i><b>Подарок</b><span>именная запись</span></li>
+        <li><i>III</i><b>Инсталляция</b><span>свет и колпак</span></li>
+        <li><i>IV</i><b>Событие</b><span>запись при гостях</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="spectrum">
+    <div class="band"></div>
+    <div class="wrap">
+      <span class="mono">Технология</span>
+      <h3 style="margin-top:16px">Запись, которую видно только в&nbsp;свете</h3>
+      <div class="nums">
+        <div class="plate refract reveal"><b>&gt;1 млрд</b><span>лет хранения<br>по ISO/IEC 10995</span></div>
+        <div class="plate refract reveal"><b>100</b><span>слоёв записи<br>в толще стекла</span></div>
+        <div class="plate refract reveal"><b>300–500</b><span>ГБ на диске<br>формата CD</span></div>
+        <div class="plate refract reveal"><b>0</b><span>энергии на хранение:<br>не нужно питание</span></div>
+      </div>
+      <p class="mono" style="margin-top:26px;text-transform:none">Вместе с РХТУ им. Д. И. Менделеева, ИОФ РАН и Фондом перспективных исследований · фон: PhotoniX, 2023, CC BY 4.0</p>
+    </div>
+  </section>
+
+  <section class="wrap event">
+    <div class="disc" data-spin="0.1" data-disc='{"stroke":"rgba(255,255,255,.4)","glass":"#0e0e12","hubFill":"#050507","strokeW":0.4,"texture":"vivid","sectors":[{"type":"iri","a0":0,"a1":360,"r0":33,"r1":97}]}'></div>
+    <div class="plate refract">
+      <span class="mono">Ближайшее событие</span>
+      <div class="when" style="margin-top:14px">Середина декабря</div>
+      <p>Презентация новых дисков: отполированы со всех сторон, в новых футлярах. Запишем диск при гостях и прочитаем его светом.</p>
+      <a class="btn" href="#"><span class="dot"></span>Получить приглашение</a>
+    </div>
+  </section>
+
+  <footer class="wrap foot">
+    <div class="lockup"><svg width="46" height="46"><use href="#markB"/></svg><span class="word" style="font-size:34px">настекло</span></div>
+    <span class="mono">hello@nasteklo.ru · +7 000 000-00-00 · Telegram</span>
+  </footer>
+</div>
+
+<script>window.DISC_THEME={stroke:'rgba(255,255,255,.5)',texture:'vivid',hubFill:'#050507',holeFill:'#09090b',glass:'#0e0e12'};</script>
+<script src="assets/disc.js?v=2"></script>
+<script>
+document.getElementById('iriBar').style.background='url('+NasDisc.tex('vivid')+') center/cover';
+// фонарик: свет курсора проявляет радугу
+const hero=document.getElementById('hero');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)/r.width*100+'%');hero.style.setProperty('--my',(e.clientY-r.top)/r.height*100+'%');
+  const s=hero.querySelector('.stack').getBoundingClientRect();
+  hero.querySelectorAll('.lit').forEach(l=>{l.style.setProperty('--mx',(e.clientX-s.left)/s.width*100+'%');l.style.setProperty('--my',(e.clientY-s.top)/s.height*100+'%')});
+});
+// без курсора свет медленно гуляет по диску
+let auto=true;hero.addEventListener('pointerenter',()=>auto=false);hero.addEventListener('pointerleave',()=>auto=true);
+(function wander(t){if(auto){const x=50+28*Math.cos(t/2600),y=42+22*Math.sin(t/1900);
+  hero.querySelectorAll('.lit').forEach(l=>{l.style.setProperty('--mx',x+'%');l.style.setProperty('--my',y+'%')});
+  const s=hero.querySelector('.stack'),h=hero.getBoundingClientRect(),sr=s.getBoundingClientRect();
+  hero.style.setProperty('--mx',((sr.left-h.left)+sr.width*x/100)/h.width*100+'%');hero.style.setProperty('--my',((sr.top-h.top)+sr.height*y/100)/h.height*100+'%');}
+  requestAnimationFrame(wander)})(0);
+</script>
+</body>
+</html>

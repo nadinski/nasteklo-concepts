@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>nasteklo — вариант A «Луч»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css?v=2">
+<style>
+:root{
+  --bg:#ffffff;--ink:#111111;--line:#111111;--muted:#77777a;--soft:#f3f3f1;
+  --laser:#00c86a;--read:#7a5cff;
+  --glass-bg:rgba(255,255,255,.42);--glass-edge:rgba(17,17,17,.14);--glass-blur:16px;
+  --display:"Inter Tight",system-ui,sans-serif;--body:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --plate-r:34px;
+}
+body{font-size:17px}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.03em;line-height:.95}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+.rule{border-top:1px solid var(--line)}
+
+/* --- обложка концепта --- */
+.cover{padding:110px 0 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.cover h1{font-size:clamp(56px,9vw,132px)}
+.cover p{max-width:520px;font-size:19px;line-height:1.45}
+.cover .kw{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+@media (max-width:860px){.cover{grid-template-columns:1fr}}
+
+/* --- брендбук --- */
+.bb{padding:40px 0 120px}
+.bb h2{font-size:clamp(38px,5vw,64px);margin-bottom:8px}
+.bb-sec{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:44px 0;border-top:1px solid var(--line)}
+.bb-sec>.mono{padding-top:6px}
+@media (max-width:860px){.bb-sec{grid-template-columns:1fr;gap:18px}}
+.logo-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.logo-tile{border-radius:50%;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--glass-edge)}
+.logo-tile.wide{border-radius:999px;aspect-ratio:auto;min-height:260px}
+.logo-tile.dark{background:#111;color:#fff;border-color:#111}
+.logo-tile.green{background:var(--laser);border-color:var(--laser)}
+@media (max-width:860px){.logo-row{grid-template-columns:1fr 1fr}.logo-tile.wide{grid-column:1/-1}}
+.lockup{display:flex;align-items:center;gap:18px}
+.lockup .word{font:500 54px/1 var(--display);letter-spacing:-.045em}
+.lockup .word small{font:400 14px/1 var(--mono);letter-spacing:0;margin-left:4px;vertical-align:top;opacity:.55}
+.construct{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:28px}
+.construct svg{width:100%;max-width:420px}
+.construct ol{list-style:none;counter-reset:c;display:grid;gap:14px}
+.construct li{counter-increment:c;display:grid;grid-template-columns:34px 1fr;gap:10px}
+.construct li::before{content:counter(c);width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:500 11px var(--mono)}
+@media (max-width:860px){.construct{grid-template-columns:1fr}}
+.palette{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.palette .swatch{border:1px solid var(--glass-edge)}
+@media (max-width:860px){.palette{grid-template-columns:repeat(3,1fr)}}
+.type-spec{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.type-spec .big{font:300 120px/.9 var(--display);letter-spacing:-.05em}
+.type-spec .scale p{border-top:1px solid var(--glass-edge);padding:12px 0;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+@media (max-width:860px){.type-spec{grid-template-columns:1fr}.type-spec .big{font-size:80px}}
+.elements{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.el-tile{aspect-ratio:1;border-radius:50%;border:1px solid var(--glass-edge);position:relative;overflow:hidden;display:grid;place-items:center}
+.el-tile .disc{margin-bottom:12%}
+.el-tile .mono{position:absolute;bottom:9%;left:0;right:0;text-align:center}
+@media (max-width:860px){.elements{grid-template-columns:1fr 1fr}}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.app{background:var(--soft);border-radius:40px;padding:34px;position:relative;min-height:470px;display:grid;place-items:center}
+.app>.mono{position:absolute;top:26px;left:30px}
+@media (max-width:860px){.apps{grid-template-columns:1fr}}
+/* макет диска 120 мм: верхний сектор с подписью */
+.disc-print{width:min(360px,80%);position:relative}
+.disc-print .label{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:36%;text-align:center;font:500 6.5px/1.3 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.disc-print .label b{display:block;font:500 11px/1 var(--display);letter-spacing:-.02em;text-transform:none;margin:3px 0 4px}
+.disc-print .label svg{display:block;margin:0 auto}
+.disc-print canvas{width:22px;margin:5px auto 0}
+/* коробка */
+.box{width:min(330px,80%);aspect-ratio:1;border-radius:22px;background:#fff;border:1px solid #ddd;position:relative;box-shadow:0 40px 60px -40px rgba(0,0,0,.35);display:grid;place-items:center}
+.box .window{width:72%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px #ddd,inset 0 8px 20px rgba(0,0,0,.08);display:grid;place-items:center;background:#fafafa}
+.box .window .disc{width:88%}
+.box .bl{position:absolute;left:20px;bottom:18px}
+.box .br{position:absolute;right:18px;top:18px}
+
+/* ---------- САЙТ ---------- */
+.site-label{padding:90px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.site-label h2{font-size:clamp(38px,5vw,64px)}
+.site{position:relative;border-top:1px solid var(--line);overflow:hidden}
+.guides{position:absolute;inset:0;pointer-events:none;z-index:0}
+.guides i{position:absolute;top:0;bottom:0;width:1px;background:var(--glass-edge)}
+
+.nav{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto;padding:22px 0;align-items:start}
+.nav ul{list-style:none;font:400 15px/1.55 var(--body)}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--read)}
+.nav .meta{font:400 12px/1.5 var(--mono);color:var(--muted);margin-top:14px}
+
+.hero{position:relative;min-height:860px;padding-top:30px}
+.hero h3{position:relative;z-index:2;font-size:clamp(64px,11.5vw,176px);line-height:.86;letter-spacing:-.055em;font-weight:400;max-width:9.5em}
+.hero h3 em{font-style:normal;color:var(--muted)}
+.hero .lead{position:relative;z-index:2;max-width:420px;margin-top:40px;font-size:19px}
+.hero .big-disc{position:absolute;width:min(760px,78vw);right:-150px;top:120px;z-index:1}
+.hero .cta{position:relative;z-index:2;margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font:500 15px/1 var(--body);background:var(--glass-bg);backdrop-filter:blur(10px)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--laser);box-shadow:0 0 10px var(--laser)}
+
+/* лента */
+.feed{position:relative;padding:40px 0 60px}
+.feed-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:30px}
+.feed-head h3{font-size:clamp(48px,7vw,96px)}
+.item{position:relative;min-height:560px;margin-bottom:40px}
+.item .disc{position:absolute;width:560px;z-index:0}
+.item .plate{position:relative;z-index:1;width:min(500px,100%);min-height:400px;display:flex;flex-direction:column}
+.item .plate h4{font:400 34px/1.02 var(--display);letter-spacing:-.03em;margin:14px 0 14px}
+.item .plate p{color:#333}
+.item .plate .more{margin-top:auto;padding-top:24px;text-decoration:none;font-weight:500;display:flex;gap:8px;align-items:center}
+.item:nth-child(odd) .disc{left:330px;top:-20px}
+.item:nth-child(even) .plate{margin-left:auto}
+.item:nth-child(even) .disc{right:330px;top:10px}
+.item .cap{position:absolute;z-index:1;font:400 11px/1.4 var(--mono);color:var(--muted);max-width:220px}
+@media (max-width:860px){.item .disc{width:420px;opacity:.9}.item:nth-child(odd) .disc{left:auto;right:-160px}.item:nth-child(even) .disc{right:auto;left:-160px}}
+
+/* объект */
+.anatomy{position:relative;padding:80px 0;display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center}
+.anatomy h3{font-size:clamp(48px,7vw,96px)}
+.anatomy .stage{position:relative}
+.anatomy .stage .disc{width:100%}
+.callout{position:absolute;font:400 12px/1.2 var(--mono);white-space:nowrap;padding:9px 13px 9px 26px;border-radius:999px;background:var(--glass-bg);border:1px solid var(--glass-edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.callout::before{content:"";position:absolute;left:11px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--laser);box-shadow:0 0 8px var(--laser)}
+.formats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:90px}
+.fmt{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16%;transition:background .4s,color .4s}
+.fmt:hover{background:var(--ink);color:var(--bg)}
+.fmt b{font:400 28px/1 var(--display);letter-spacing:-.03em;margin-bottom:10px}
+.fmt span{font-size:14px;line-height:1.35;opacity:.75}
+@media (max-width:860px){.anatomy{grid-template-columns:1fr}.formats{grid-template-columns:1fr 1fr}.callout{display:none}}
+
+/* технология */
+.tech{position:relative;background:#0d0d0e;color:#f3f3f1;padding:110px 0;overflow:hidden}
+.tech h3{font-size:clamp(48px,7vw,96px);max-width:9em}
+.tech .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+.tech .num{aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14%}
+.tech .num b{font:300 54px/1 var(--display);letter-spacing:-.04em}
+.tech .num span{font:400 12px/1.4 var(--mono);opacity:.65;margin-top:10px}
+.tech .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:80px;align-items:center}
+.tech .hole-img{aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;max-width:400px}
+.tech .hole-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2)}
+.tech .hole-img::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#0d0d0e}
+.tech p{max-width:520px;opacity:.85}
+.tech .partners{font:400 12px/1.6 var(--mono);opacity:.55;margin-top:24px}
+@media (max-width:860px){.tech .row{grid-template-columns:1fr 1fr}.tech .split{grid-template-columns:1fr}}
+
+/* событие */
+.event{position:relative;padding:120px 0 140px}
+.event .when{font:400 clamp(56px,10vw,150px)/.9 var(--display);letter-spacing:-.05em}
+.event .line{position:relative;height:1px;background:var(--line);margin:34px 0}
+.event .line::before,.event .line::after{content:"";position:absolute;top:-5px;width:11px;height:11px;border-radius:50%;border:1px solid var(--line);background:var(--bg)}
+.event .line::before{left:0}.event .line::after{right:0}
+.event .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px}
+.event .grid b{display:block;font:400 26px/1.1 var(--display);letter-spacing:-.02em;margin-bottom:8px}
+@media (max-width:860px){.event .grid{grid-template-columns:1fr}}
+
+.foot{border-top:1px solid var(--line);padding:40px 0 120px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.foot .lockup .word{font-size:40px}
+@media (max-width:860px){.foot{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="refract" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="lensf" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <symbol id="markA" viewBox="0 0 132 100">
+    <circle cx="52" cy="54" r="40" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    <circle cx="52" cy="54" r="11" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    <line x1="18" y1="34" x2="128" y2="7" stroke="var(--mk-g,#00c86a)" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="27" y1="45" x2="130" y2="20" stroke="var(--mk-v,#7a5cff)" stroke-width="3.6" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<nav class="concept-bar" aria-label="Варианты"><a href="index.html">Все</a><a class="on" href="a.html">A · Луч</a><a href="b.html">B · Витрина</a><a href="c.html">C · Конструктор</a></nav>
+
+<!-- ================= ОБЛОЖКА ================= -->
+<section class="wrap cover">
+  <div>
+    <span class="chip">Вариант A</span>
+    <h1 style="margin-top:22px">Луч</h1>
+  </div>
+  <div>
+    <p>Белый куб, как в галерее. Всё построено на тонкой линии: обод диска, путь лазера, граница сектора. Цвет появляется только там, где есть свет, — радуга в секторах с записью и два луча в знаке. Пластины из матового стекла лежат поверх дисков, и под ними текст слегка преломляется.</p>
+    <div class="kw"><span class="chip">тонкая линия</span><span class="chip">много воздуха</span><span class="chip">галерея</span><span class="chip">ближе всего к ГЭС-2</span></div>
+  </div>
+</section>
+
+<!-- ================= БРЕНДБУК ================= -->
+<section class="wrap bb">
+  <div class="bb-head"><h2>Фрагменты брендбука</h2><span class="note">Название и знак — рабочие. Знак собран по идее заказчика: тарелка + две палочки.</span></div>
+
+  <div class="bb-sec" style="margin-top:28px">
+    <div class="mono">01 — Логотип</div>
+    <div>
+      <div class="logo-row">
+        <div class="logo-tile wide"><div class="lockup"><svg width="104" height="80"><use href="#markA"/></svg><span class="word">nasteklo<small>.ru</small></span></div></div>
+        <div class="logo-tile"><svg width="132" height="100"><use href="#markA"/></svg></div>
+        <div class="logo-tile dark" style="--mk-g:#00e07a"><svg width="132" height="100"><use href="#markA"/></svg></div>
+      </div>
+      <div class="construct">
+        <svg viewBox="-10 -10 152 120">
+          <g stroke="#ccc" stroke-width=".4" fill="none">
+            <circle cx="52" cy="54" r="40"/><circle cx="52" cy="54" r="11"/><circle cx="52" cy="54" r="25.5" stroke-dasharray="1.5 1.5"/>
+            <line x1="-10" y1="54" x2="142" y2="54"/><line x1="52" y1="-10" x2="52" y2="110"/>
+            <line x1="-10" y1="-10" x2="142" y2="110" stroke-dasharray="1.5 1.5"/>
+          </g>
+          <use href="#markA" width="132" height="100"/>
+          <text x="96" y="-2" font-family="IBM Plex Mono" font-size="4" fill="#777">14° — угол записи</text>
+          <text x="96" y="102" font-family="IBM Plex Mono" font-size="4" fill="#777">D : d = 40 : 11</text>
+        </svg>
+        <ol>
+          <li><span><b>Тарелка — это диск.</b> Окружность и ступица, пропорции как у настоящего диска 120 мм: 40 к 11.</span></li>
+          <li><span><b>Зелёная палочка — луч, который пишет.</b> Лазер записи. Выходит за обод: запись выходит за пределы предмета.</span></li>
+          <li><span><b>Фиолетовая палочка — свет, который читает.</b> Без него запись не увидеть. Две линии всегда идут вместе.</span></li>
+          <li><span>Знак стоит <b>справа вверху</b> на всех страницах — как просил заказчик. Слово можно убрать, знак работает один.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="bb-sec">
+    <div class="mono">02 — Цвет</div>
+    <div>
+      <div class="palette">
+        <div class="swatch" style="background:#fff">Белый<br>#FFFFFF</div>
+        <div class="swatch" style="background:#111;color:#fff">Графит<br>#111111</div>
+        <div class="swatch" style="background:#f3f3f1">Матовое стекло<br>#F3F3F1</div>
+        <div class="swatch" style="background:#00c86a">Луч записи<br>#00C86A</div>
+        <div class="swatch" style="background:#7a5cff;color:#fff">Свет чтения<br>#7A5CFF</div>
+        <div class="swatch" id="iriSw" style="background-size:cover">Радуга записи<br>только в секторах</div>
+      </div>
+      <p class="note" style="margin-top:18px">Правило: 90% — белый и графит. Зелёный и фиолетовый — только линии, никогда не заливки. Радуга — только внутри секторов диска, это «записанные данные».</p>
+    </div>
+  </div>
+
+  <div class="bb-sec">
+    <div class="mono">03 — Шрифт</div>
+    <div class="type-spec">
+      <div><div class="big">Аа Яя<br>0123</div><p class="note" style="margin-top:14px">Inter Tight — заголовки и текст. IBM Plex Mono — даты, подписи, технические данные.</p></div>
+      <div class="scale">
+        <p><span style="font:400 40px/1 var(--display);letter-spacing:-.03em">Заголовок</span><span class="mono">96 / 400</span></p>
+        <p><span style="font:400 24px/1 var(--display)">Подзаголовок</span><span class="mono">34 / 400</span></p>
+        <p><span>Основной текст для новостей</span><span class="mono">17 / 400</span></p>
+        <p><span class="mono">12.12.2026 · ПОДПИСЬ</span><span class="mono">12 / mono</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bb-sec">
+    <div class="mono">04 — Графические элементы</div>
+    <div class="elements">
+      <div class="el-tile"><div class="disc" style="width:78%" data-spin="0.05" data-disc='{"sectors":[{"type":"iri","a0":20,"a1":95},{"type":"iri","a0":200,"a1":290}],"strokeW":0.6}'></div><span class="mono">Сектор с записью</span></div>
+      <div class="el-tile"><div class="disc" style="width:78%" data-spin="-0.04" data-disc='{"sectors":[{"type":"img","src":"img/monet-sunrise.jpg","a0":300,"a1":40},{"type":"dots","a0":120,"a1":200}],"strokeW":0.6}'></div><span class="mono">Сектор с изображением</span></div>
+      <div class="el-tile"><div class="beam" style="width:120%;left:-10%;top:46%;transform:rotate(-14deg)"></div><div class="beam read" style="width:120%;left:-10%;top:56%;transform:rotate(-14deg)"></div><span class="mono">Два луча</span></div>
+      <div class="el-tile" style="background:url(img/monet-parliament.jpg) center/cover"><div class="plate" style="width:58%;height:58%;padding:0;border-radius:24px"></div><span class="mono" style="color:#fff">Матовое стекло</span></div>
+    </div>
+  </div>
+
+  <div class="bb-sec">
+    <div class="mono">05 — Носители</div>
+    <div class="apps">
+      <div class="app"><span class="mono">Диск Ø 120 мм · макет нанесения</span>
+        <div class="disc-print">
+          <div class="disc" data-spin="0" data-idle="0" data-disc='{"strokeW":0.5,"sectors":[{"type":"fill","color":"#fff","a0":-44,"a1":44},{"type":"iri","a0":44,"a1":150},{"type":"iri","a0":150,"a1":210,"texture":"cool"},{"type":"iri","a0":210,"a1":316}]}'></div>
+          <div class="label"><svg width="30" height="23"><use href="#markA"/></svg><b>Вид на Нотр-Дам</b>цифровая копия картины<br>константина кузнецова, 1926<canvas class="matrix" width="100" height="100" data-n="21"></canvas></div>
+        </div>
+      </div>
+      <div class="app"><span class="mono">Коробка 160 × 160 мм · окно в крышке</span>
+        <div class="box"><div class="window"><div class="disc" data-spin="0.03" data-disc='{"sectors":[{"type":"iri","a0":30,"a1":150},{"type":"iri","a0":200,"a1":320}],"strokeW":0.5}'></div></div>
+          <svg class="br" width="56" height="42"><use href="#markA"/></svg><span class="bl mono" style="font-size:10px;color:#777">ЗАПИСАНО СВЕТОМ · 1 000 000 000 ЛЕТ</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= САЙТ ================= -->
+<div class="wrap site-label"><h2>Блоки сайта</h2><span class="note">Прокручивайте — диски вращаются. Наведите курсор на первый экран: стеклянная линза искажает текст.</span></div>
+
+<div class="site">
+  <div class="guides"><i style="left:calc(50% - 640px + 240px)"></i><i style="left:50%"></i></div>
+  <div class="wrap">
+    <header class="nav">
+      <div><ul><li><a href="#">Объекты [+]</a></li><li><a href="#">Лента</a></li><li><a href="#">Технология</a></li><li><a href="#">События</a></li><li><a href="#">Контакты</a></li></ul>
+        <div class="meta">RU / EN</div></div>
+      <div class="lockup"><svg width="78" height="60"><use href="#markA"/></svg><span class="word" style="font-size:34px">nasteklo</span></div>
+    </header>
+
+    <section class="hero" data-lens-zone data-lx="0.3" data-ly="0.33">
+      <div class="lens"></div>
+      <div class="beam" style="width:1500px;left:-200px;top:210px;transform:rotate(-14deg)"></div>
+      <div class="beam read" style="width:1500px;left:-160px;top:262px;transform:rotate(-14deg);opacity:.8"></div>
+      <div class="disc big-disc" data-spin="0.12" data-idle="3" data-disc='{"strokeW":0.45,"ticks":true,"sectors":[{"type":"iri","a0":10,"a1":80},{"type":"img","src":"img/earthrise.jpg","a0":95,"a1":150},{"type":"iri","a0":165,"a1":235},{"type":"dots","a0":250,"a1":285},{"type":"img","src":"img/monet-sunrise.jpg","a0":300,"a1":352}]}'></div>
+      <h3>Свет, <em>записанный</em> в&nbsp;стекло</h3>
+      <p class="lead">Арт-объекты, подарки и инсталляции из кварцевого стекла. Лазер записывает в нём изображения и данные, которые не потускнеют и через миллиард лет.</p>
+      <div class="cta"><a class="btn solid" href="#">Заказать диск</a><a class="btn" href="#"><span class="dot"></span>Как это работает</a></div>
+    </section>
+
+    <section class="feed">
+      <div class="feed-head"><h3>Лента</h3><span class="mono">все записи →</span></div>
+      <div class="items">
+        <article class="item reveal">
+          <div class="disc" data-spin="0.1" data-angle="20" data-disc='{"strokeW":0.45,"sectors":[{"type":"img","src":"img/disc-front.jpg","a0":20,"a1":120},{"type":"iri","a0":130,"a1":200},{"type":"img","src":"img/monet-parliament.jpg","a0":215,"a1":290},{"type":"iri","a0":300,"a1":360}]}'></div>
+          <div class="plate refract"><span class="mono">28.11.2026 · искусство</span><h4>Картина Константина Кузнецова теперь записана в стекле</h4><p>«Вид на Нотр-Дам и остров Сите в закатном освещении», 1926. Цифровая копия, QR-код и портрет художника — на одном диске вместе с Фондом Константина Кузнецова.</p><a class="more" href="#">Читать →</a></div>
+        </article>
+        <article class="item reveal">
+          <div class="disc" data-spin="-0.09" data-angle="-40" data-disc='{"strokeW":0.45,"sectors":[{"type":"img","src":"img/disc-rainbow.jpg","a0":330,"a1":60},{"type":"dots","a0":70,"a1":110},{"type":"iri","a0":120,"a1":230},{"type":"lines","a0":240,"a1":320}]}'></div>
+          <div class="plate refract"><span class="mono">14.11.2026 · история</span><h4>Страницы истории отечественной микроэлектроники</h4><p>Диск, посвящённый А. Ф. Иоффе и А. И. Шокину. Сделан вместе с РХТУ им. Менделеева и Фондом перспективных исследований.</p><a class="more" href="#">Читать →</a></div>
+        </article>
+        <article class="item reveal">
+          <div class="disc" data-spin="0.07" data-angle="100" data-disc='{"strokeW":0.45,"sectors":[{"type":"img","src":"img/earth-apollo17.jpg","a0":0,"a1":140},{"type":"iri","a0":150,"a1":250,"texture":"cool"},{"type":"img","src":"img/pillars.jpg","a0":262,"a1":350}]}'></div>
+          <div class="plate refract"><span class="mono">скоро · космос</span><h4>Послание, которое переживёт нас</h4><p>Готовим серию про космос: снимки Земли и далёких туманностей, записанные туда, где им ничего не грозит. Свет, который летел миллионы лет, — в стекле, которое пролежит ещё миллиард.</p><a class="more" href="#">Подписаться →</a></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap anatomy">
+    <div>
+      <span class="mono">Объект</span>
+      <h3 style="margin:18px 0 26px">Диск, который можно выставлять</h3>
+      <p style="max-width:440px">Кварцевое стекло, отполированное со всех сторон. В секторах записаны данные — на свету они дают радугу. В свободных секторах — изображения. QR-код ведёт к цифровой копии. Диск стоит на подставке с подсветкой или лежит в коробке с окном.</p>
+    </div>
+    <div class="stage">
+      <div class="disc" data-spin="0.05" data-idle="1" data-disc='{"strokeW":0.45,"rimInner":true,"rings":3,"sectors":[{"type":"fill","color":"#fff","a0":-40,"a1":40},{"type":"iri","a0":40,"a1":140},{"type":"img","src":"img/earthrise.jpg","a0":150,"a1":210},{"type":"iri","a0":220,"a1":320}]}'></div>
+      <span class="callout" style="left:36%;top:9%">Подпись и QR-код</span>
+      <span class="callout" style="left:70%;top:46%">Данные · до 100 слоёв</span>
+      <span class="callout" style="left:34%;top:82%">Изображение в секторе</span>
+      <span class="callout" style="left:4%;top:46%">Полировка со всех сторон</span>
+    </div>
+  </section>
+  <div class="wrap formats">
+    <div class="fmt reveal"><b>Сувенир</b><span>диск в коробке с окном</span></div>
+    <div class="fmt reveal"><b>Подарок</b><span>именная запись: письмо, фото, голос</span></div>
+    <div class="fmt reveal"><b>Инсталляция</b><span>диски под стеклом, подсветка, свет чтения</span></div>
+    <div class="fmt reveal"><b>Событие</b><span>запись в прямом эфире при гостях</span></div>
+  </div>
+
+  <section class="tech">
+    <div class="beam" style="width:1700px;left:-300px;top:120px;transform:rotate(9deg)"></div>
+    <div class="wrap">
+      <span class="mono" style="opacity:.6">Технология</span>
+      <h3 style="margin-top:18px">Лазер пишет внутри стекла</h3>
+      <div class="row">
+        <div class="num reveal"><b>&gt;1 млрд</b><span>лет хранения по ISO/IEC 10995</span></div>
+        <div class="num reveal"><b>100</b><span>слоёв записи в одном диске</span></div>
+        <div class="num reveal"><b>300–500</b><span>ГБ на диске формата CD</span></div>
+        <div class="num reveal"><b>10</b><span>мкм — размер одного кода</span></div>
+      </div>
+      <div class="split">
+        <div class="hole-img"><img src="img/10-nanograting-sem.jpg" alt="Нанорешётка под электронным микроскопом"></div>
+        <div>
+          <p>Фемтосекундный лазер оставляет в толще кварца структуры в сотни раз тоньше волоса. Они не выцветают, не боятся воды, огня и радиации. Прочитать их можно светом — и тогда на диске появляется радуга.</p>
+          <div class="partners">Вместе с РХТУ им. Д. И. Менделеева, ИОФ РАН, Фондом перспективных исследований<br>Снимок: PhotoniX, 2023, CC BY 4.0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap event">
+    <span class="mono">Ближайшее событие</span>
+    <div class="when" style="margin-top:18px">Середина декабря</div>
+    <div class="line"></div>
+    <div class="grid">
+      <div><b>Презентация новых дисков</b><p>Полированные со всех сторон, в новых коробках — впервые вместе.</p></div>
+      <div><b>Запись при гостях</b><p>Покажем, как лазер пишет в стекле, и прочитаем запись светом.</p></div>
+      <div><b>Место и время</b><p class="mono" style="margin-top:6px">уточняется · регистрация откроется 10 декабря</p></div>
+    </div>
+  </section>
+
+  <footer class="wrap foot">
+    <div class="lockup"><svg width="60" height="46"><use href="#markA"/></svg><span class="word">nasteklo</span></div>
+    <div class="mono">hello@nasteklo.ru<br>+7 000 000-00-00</div>
+    <div class="mono">Telegram<br>ВКонтакте</div>
+  </footer>
+</div>
+
+<script>window.DISC_THEME={stroke:'#111',texture:'pale',hubFill:'#fff',glass:'rgba(255,255,255,.6)'};</script>
+<script src="assets/disc.js?v=2"></script>
+<script>document.getElementById('iriSw').style.backgroundImage='url('+NasDisc.tex('pale')+')'</script>
+</body>
+</html>
