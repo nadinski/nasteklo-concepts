@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>nasteklo — проект: Константин Кузнецов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css?v=5">
+<style>
+:root{--bg:#070708;--ink:#f1f0ec;--line:#f1f0ec;--muted:#8d8c92;--hair:rgba(255,255,255,.14);--laser:#00d26a;--read:#7a5cff;
+  --glass-bg:rgba(24,24,27,.62);--glass-edge:rgba(255,255,255,.1);--glass-blur:30px;--glass-sat:1.15;--glass-shadow:0 30px 70px -30px rgba(0,0,0,.9);--disc-body:rgba(20,20,24,.6);
+  --display:"Unbounded",system-ui,sans-serif;--body:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace;--plate-r:30px}
+body{font-size:17px;transition:background-color .7s,color .7s}
+body.light{--bg:#fff;--ink:#0b0b0c;--line:#0b0b0c;--muted:#76767a;--hair:rgba(11,11,12,.14);--glass-bg:rgba(255,255,255,.7);--glass-edge:rgba(11,11,12,.1);--disc-body:rgba(255,255,255,.55)}
+.plate::before,.plate::after{display:none}
+h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.035em;line-height:1}
+.mono{font:400 12px/1.5 var(--mono);color:var(--muted)}
+.nav{position:sticky;top:0;z-index:20;padding:18px 0}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.nav a{text-decoration:none;font-size:14px}
+.lockup{display:flex;align-items:center;gap:12px}
+.lockup .word{font:400 24px/1 var(--display);letter-spacing:-.04em}
+
+.hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-bottom:60px}
+.portal{aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;box-shadow:0 0 0 1px var(--hair),0 0 120px -20px rgba(122,92,255,.45)}
+.portal video{width:100%;height:100%;object-fit:cover;display:block}
+.portal::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 10px rgba(255,255,255,.06),inset 0 0 60px rgba(0,0,0,.5)}
+.hero h1{font-size:clamp(34px,4.2vw,62px)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin-top:40px;border-top:1px solid var(--hair);padding-top:22px}
+.meta b{display:block;font-weight:500;margin-top:4px}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:10px}.hero h1{font-size:30px}.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.portal{width:110vw;margin-left:-5vw}}
+
+.story{padding:110px 0;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.story h2{font-size:clamp(34px,4.6vw,64px);margin-bottom:24px}
+.story p{max-width:500px;margin-top:14px}
+.story .print{position:relative;width:min(480px,100%);justify-self:center}
+.story .zone{position:absolute;left:50%;top:50%;width:30.5%;aspect-ratio:1;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.story .zone img{width:44%;aspect-ratio:1;object-fit:cover;border-radius:50%;filter:grayscale(1) contrast(1.1)}
+.story .zone b{font:400 9px/1.2 var(--display);margin-top:5px}
+.story .zone span{font:400 6px/1.3 var(--mono);opacity:.6}
+@media (max-width:860px){.story{grid-template-columns:minmax(0,1fr)}}
+
+.process{padding:110px 0}
+.process h2{font-size:clamp(34px,4.6vw,64px);margin-bottom:46px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step .c{aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--hair)}
+.step video{width:100%;height:100%;object-fit:cover}
+.step b{display:block;font:300 24px/1.1 var(--display);margin:18px 0 6px}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+
+.show{padding:120px 0;display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.show .c{aspect-ratio:1;border-radius:50%;overflow:hidden;max-width:520px}
+.show video{width:100%;height:100%;object-fit:cover}
+.show h2{font-size:clamp(34px,4.6vw,64px);margin-bottom:22px}
+@media (max-width:860px){.show{grid-template-columns:1fr}}
+.cta{padding:120px 0 150px;text-align:center}
+.cta h2{font-size:clamp(38px,6vw,88px);max-width:12em;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:15px 24px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:500 15px/1 var(--body)}
+.btn i{width:8px;height:8px;border-radius:50%;background:var(--laser);box-shadow:0 0 10px var(--laser)}
+.arrive{position:fixed;inset:0;z-index:100;background:#000;transition:clip-path 1s cubic-bezier(.6,0,.2,1)}
+.arrive video{width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mFocus" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="41" fill="none" stroke="currentColor" stroke-width="3.4"/>
+    <line x1="98" y1="2" x2="78.5" y2="21.5" stroke="currentColor" stroke-width="3.4"/>
+    <path d="M79.2 34.9 A12.6 12.6 0 0 1 65.1 20.8 A12.6 12.6 0 0 1 79.2 34.9Z" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    <path d="M75.6 38.6 L61.4 24.4 L49 51 Z" fill="currentColor"/>
+    <circle cx="49" cy="51" r="3.4" fill="currentColor"/>
+  </symbol>
+</svg>
+<nav class="concept-bar" aria-label="Варианты"><a href="index.html">Все</a><a href="a2.html">← Луч · итерация 2</a><a class="on" href="kuznetsov.html">Страница проекта</a></nav>
+
+<header class="nav"><div class="wrap">
+  <a href="a2.html">← Проекты</a>
+  <a class="lockup" href="a2.html"><svg style="width:40px;height:40px"><use href="#mFocus"/></svg><span class="word">nasteklo</span></a>
+</div></header>
+
+<section data-theme="dark"><div class="wrap hero">
+  <div class="portal" id="portal"><video src="video/kuznetsov.webm" poster="video/kuznetsov.jpg" muted loop autoplay playsinline></video></div>
+  <div>
+    <span class="mono">Проект · искусство · 2026</span>
+    <h1 style="margin-top:18px">Вид на Нотр-Дам и остров Сите в закатном освещении</h1>
+    <p style="margin-top:22px;max-width:480px;opacity:.85">Константин Кузнецов написал эту картину в 1926 году. Теперь её цифровая копия записана лазером внутри кварцевого стекла — вместе с портретом художника и QR-кодом, который ведёт к изображению в полном разрешении.</p>
+    <div class="meta">
+      <span class="mono">Автор картины<b style="color:var(--ink)">Константин Кузнецов</b></span>
+      <span class="mono">Год<b style="color:var(--ink)">1926</b></span>
+      <span class="mono">Вместе с<b style="color:var(--ink)">Фонд Константина Кузнецова</b></span>
+      <span class="mono">Объект<b style="color:var(--ink)">диск Ø 120 мм, коробка с окном</b></span>
+    </div>
+  </div>
+</div></section>
+
+<section data-theme="light"><div class="wrap story">
+  <div><span class="mono">Что внутри</span><h2 style="margin-top:16px">Картина, портрет и&nbsp;подпись — на одном стекле</h2>
+    <p>В центре — кастомная зона: портрет художника, название картины и знак. Вокруг — данные: цифровая копия картины, записанная слоями. На свету эти участки дают радугу.</p>
+    <p>QR-код ведёт к странице картины. Диск не нужно ничем питать: запись остаётся в стекле, даже если пройдёт огонь и вода.</p></div>
+  <div class="print">
+    <div class="glass" data-frag="view" data-max="0.25" data-spin="0.03" data-idle="1" data-glass='{"seed":21,"frags":[{"type":"iri","a0":10,"a1":84,"r0":44,"r1":100},{"type":"img","src":"video/kuznetsov.jpg","a0":104,"a1":170,"r0":52,"r1":102},{"type":"iri","a0":190,"a1":250,"r0":38.2,"r1":88},{"type":"fill","color":"#00d26a","a0":262,"a1":270,"r0":66,"bands":1},{"type":"iri","a0":290,"a1":340,"r0":60}]}'></div>
+    <div class="zone"><img src="video/kuznetsov.jpg" alt=""><b>Вид на Нотр-Дам</b><span>К. Кузнецов · 1926</span></div>
+  </div>
+</div></section>
+
+<section data-theme="dark"><div class="wrap process">
+  <span class="mono">Как сделан</span><h2 style="margin-top:16px">Запись, огонь, свет</h2>
+  <div class="steps">
+    <div class="step"><div class="c"><video src="video/write.webm" poster="video/write.jpg" muted loop autoplay playsinline></video></div><b>Запись</b><span class="mono">Фемтосекундный лазер пишет внутри стекла, слой за слоем.</span></div>
+    <div class="step"><div class="c"><video src="video/furnace.webm" poster="video/furnace.jpg" muted loop autoplay playsinline></video></div><b>Проверка огнём</b><span class="mono">Диск выдерживает печь — запись не меняется.</span></div>
+    <div class="step"><div class="c"><video src="video/laser.webm" poster="video/laser.jpg" muted loop autoplay playsinline></video></div><b>Чтение светом</b><span class="mono">Подсветка проявляет запись, камера её считывает.</span></div>
+  </div>
+</div></section>
+
+<section data-theme="light"><div class="wrap show">
+  <div class="c"><video src="video/cloche.webm" poster="video/cloche.jpg" muted loop autoplay playsinline></video></div>
+  <div><span class="mono">Как показывать</span><h2 style="margin-top:16px">Под колпаком, на&nbsp;подставке со&nbsp;светом</h2>
+    <p style="max-width:480px">Диск ставят на подставку с кольцом подсветки и накрывают стеклянным колпаком. Так он становится экспонатом: в кабинете, в музее, на выставке фонда.</p></div>
+</div></section>
+
+<section data-theme="dark"><div class="wrap cta">
+  <span class="mono">Свой проект</span>
+  <h2 style="margin-top:18px">Запишем в стекло то, что важно вам</h2>
+  <a class="btn" href="#"><i></i>Обсудить диск</a>
+</div></section>
+
+<script>window.GLASS_THEME={stroke:'var(--line)',body:'var(--disc-body)',texture:'pale'};</script>
+<script src="assets/glass.js?v=1"></script>
+<script>
+// светлые секции: здесь базовая тема тёмная, поэтому переключаем класс light
+(function(){const s=[...document.querySelectorAll('[data-theme]')];const u=()=>{const m=innerHeight/2;let t='dark';for(const x of s){const r=x.getBoundingClientRect();if(r.top<m&&r.bottom>m)t=x.dataset.theme}document.body.classList.toggle('light',t==='light');document.body.classList.remove('dark')};addEventListener('scroll',u,{passive:true});u()})();
+// прилетели «провалом» из видео: полноэкранное видео сжимается в круг
+(function(){let f=null;try{f=JSON.parse(sessionStorage.getItem('fall'));sessionStorage.removeItem('fall')}catch(e){}
+  if(!f)return;const p=document.getElementById('portal');const ov=document.createElement('div');ov.className='arrive';
+  ov.style.clipPath='circle(150vmax at 50% 50%)';const v=document.createElement('video');Object.assign(v,{src:p.querySelector('video').src,muted:true,autoplay:true,loop:true,playsInline:true});ov.appendChild(v);document.body.appendChild(ov);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=p.getBoundingClientRect();ov.style.clipPath=`circle(${r.width/2}px at ${r.left+r.width/2}px ${r.top+r.height/2}px)`;}));
+  setTimeout(()=>{ov.style.transition='opacity .4s';ov.style.opacity=0;setTimeout(()=>ov.remove(),450)},1100);})();
+</script>
+</body>
+</html>

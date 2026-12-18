@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>nasteklo — три направления</title>
+<title>nasteklo — визуальный язык</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css?v=2">
@@ -34,14 +34,44 @@ header p{font-size:18px;max-width:520px}
 .brief li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;border:1px solid var(--ink)}
 @media (max-width:860px){.brief{grid-template-columns:1fr}.brief ul{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:30px 0 110px}
+.it2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:20px 0 70px;text-decoration:none}
+.it2 .orb{aspect-ratio:1;border-radius:50%;background:#070708;display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.it2:hover .orb{transform:scale(.98)}
+.it2 .orb .glass{width:78%;color:#f1f0ec}
+.it2 h2{font:500 clamp(40px,5vw,68px)/1 var(--body);letter-spacing:-.04em;margin:14px 0 20px}
+.it2 ol{list-style:none;display:grid;gap:8px;margin-top:18px}
+.it2 li{padding-left:22px;position:relative}
+.it2 li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--laser);box-shadow:0 0 8px var(--laser)}
+.it2 .go{display:inline-block;margin-top:24px;font-weight:600}
+.round1{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:22px}
+@media (max-width:860px){.it2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div><span class="mono">nasteklo.ru · этап 1 · визуальный язык · декабрь 2026</span><h1 style="margin-top:16px">Три направления для&nbsp;стекла</h1></div>
+    <div><span class="mono">nasteklo.ru · этап 1 · визуальный язык · декабрь 2026</span><h1 style="margin-top:16px">Визуальный язык для&nbsp;стекла</h1></div>
     <p>В каждом варианте: фрагменты брендбука (знак, цвет, шрифт, графика, диск и коробка) и несколько блоков сайта — первый экран, лента, объект, технология, событие. Блоки живые: прокручивайте, водите курсором.</p>
   </header>
+
+  <a class="it2" href="a2.html">
+    <div class="orb"><div class="glass" data-frag="fixed" data-p="0.5" data-idle="2" data-glass='{"seed":11,"stroke":"#f1f0ec","body":"rgba(20,20,24,.6)","texture":"vivid","frags":[{"type":"iri","a0":6,"a1":62,"r0":44,"r1":100},{"type":"img","src":"video/kuznetsov.jpg","a0":76,"a1":128,"r0":52,"r1":104},{"type":"fill","color":"#00d26a","a0":140,"a1":151,"r0":66,"r1":100,"bands":1},{"type":"img","src":"img/monet-sunrise.jpg","a0":166,"a1":214,"r0":38.2,"r1":88},{"type":"iri","a0":228,"a1":290,"r0":60,"r1":100},{"type":"img","src":"img/earthrise.jpg","a0":302,"a1":338,"r0":48,"r1":96}]}'></div></div>
+    <div>
+      <span class="mono">Итерация 2 · после встречи 13 декабря</span>
+      <h2>Луч, второй круг</h2>
+      <p>Развиваем «Луч» — он понравился больше всех. Что изменили:</p>
+      <ol>
+        <li>Диск — толстое стекло 15–25 мм с покатыми боками, без отверстия; внутренний круг по золотому сечению.</li>
+        <li>Уходим от CD: сектора разной длины, при прокрутке диск растягивается и ломается.</li>
+        <li>Новый однотонный знак «луч → линза → клин → точка», пригоден для гравировки и печати в 8 оттенках серого.</li>
+        <li>Чёрное пространство и инверсия; зелёный — луч, фиолетовый — только подсветка. Синего нет.</li>
+        <li>Пластины матовые, без винтов; видео в секторах, в него можно «провалиться» на страницу проекта.</li>
+        <li>Позиционирование — сувенир и подарок, запуск весной.</li>
+      </ol>
+      <span class="go">Смотреть итерацию 2 →</span>
+    </div>
+  </a>
+  <div class="round1"><span class="mono">Итерация 1 · три направления</span><span class="mono">для истории</span></div>
 
   <section class="cards">
     <a class="card" href="a.html">
@@ -89,5 +119,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 110px}
   <footer><span class="mono">Изображения: фото дисков — материалы заказчика; Моне, Apollo 8 и 17, «Столпы творения» (NASA/ESA) — общественное достояние; микроснимки — PhotoniX, 2023, CC BY 4.0. Концепт, не для публикации.</span></footer>
 </div>
 <script src="assets/disc.js?v=2"></script>
+<script>window.GLASS_THEME={texture:"vivid"};</script>
+<script src="assets/glass.js?v=1"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 .wrap{width:min(1280px,100% - 48px);margin-inline:auto}
@@ -68,3 +68,7 @@ canvas.matrix{image-rendering:pixelated;display:block}
 }
 
 .bb-sec>*,.logos>*,.logo-row>*{min-width:0}
+
+/* итерация 2: толстое стекло */
+.glass{position:relative;aspect-ratio:1;color:var(--line)}
+.glass-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
