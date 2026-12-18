@@ -65,6 +65,7 @@
   function build(host) {
     const o = Object.assign({
       inner: 100 / (PHI * PHI),       // ≈ 38.2 — внутренняя окружность по золотому сечению
+      hole: 100 * 15 / 124,           // отверстие Ø15 при Ø124 — по чертежу (0 — без отверстия)
       innerLine: true, stroke: T.stroke || 'currentColor', strokeW: .5,
       body: T.body || 'rgba(255,255,255,.5)', texture: T.texture || 'pale',
       bevel: true, frags: [], seed: 3, spread: 1
@@ -80,7 +81,9 @@
       .forEach(([o2, c]) => el('stop', { offset: o2, 'stop-color': c }, bev));
 
     const rot = el('g', { class: 'rot' }, svg);
-    const body = el('circle', { r: 100, fill: o.body, stroke: o.stroke, 'stroke-width': o.strokeW }, rot);
+    const h0 = o.hole;
+    const ring = r => `M${r},0A${r},${r} 0 1 0 ${-r},0A${r},${r} 0 1 0 ${r},0Z`;
+    const body = el('path', { d: ring(100) + (h0 ? ring(h0) : ''), 'fill-rule': 'evenodd', fill: o.body, stroke: o.stroke, 'stroke-width': o.strokeW }, rot);
     const innerC = o.innerLine ? el('circle', { r: o.inner, fill: 'none', stroke: o.stroke, 'stroke-width': o.strokeW * .7, opacity: .7 }, rot) : null;
 
     const rnd = rng(o.seed);
@@ -129,6 +132,10 @@
     const light = el('g', { class: 'light', 'pointer-events': 'none' }, svg);
     if (o.bevel) {
       el('circle', { r: 100, fill: `url(#${id}bv)` }, light);
+      if (o.hole) { // фаска 0,5×45° на отверстии — тонкий светлый и тёмный ободок
+        el('circle', { r: o.hole + .9, fill: 'none', stroke: T.glint || 'rgba(255,255,255,.9)', 'stroke-width': 1.2 }, light);
+        el('circle', { r: o.hole, fill: 'none', stroke: T.bevel5 || 'rgba(0,0,0,.35)', 'stroke-width': .8 }, light);
+      }
       el('path', { d: `M${pt(95, -64).join(',')}A95,95 0 0 1 ${pt(95, 8).join(',')}`, fill: 'none', stroke: T.glint || 'rgba(255,255,255,.95)', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, light);
       el('path', { d: `M${pt(93, 150).join(',')}A93,93 0 0 1 ${pt(93, 196).join(',')}`, fill: 'none', stroke: T.glint || 'rgba(255,255,255,.8)', 'stroke-width': 1.2, 'stroke-linecap': 'round', opacity: .7 }, light);
     }

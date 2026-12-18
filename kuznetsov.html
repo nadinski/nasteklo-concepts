@@ -6,22 +6,22 @@
 <meta name="robots" content="noindex,nofollow">
 <title>nasteklo — проект: Константин Кузнецов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css?v=5">
 <style>
 :root{--bg:#070708;--ink:#f1f0ec;--line:#f1f0ec;--muted:#8d8c92;--hair:rgba(255,255,255,.14);--laser:#00d26a;--read:#7a5cff;
   --glass-bg:rgba(24,24,27,.62);--glass-edge:rgba(255,255,255,.1);--glass-blur:30px;--glass-sat:1.15;--glass-shadow:0 30px 70px -30px rgba(0,0,0,.9);--disc-body:rgba(20,20,24,.6);
-  --display:"Unbounded",system-ui,sans-serif;--body:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace;--plate-r:30px}
+  --display:"Inter Tight",system-ui,sans-serif;--body:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace;--plate-r:30px}
 body{font-size:17px;transition:background-color .7s,color .7s}
 body.light{--bg:#fff;--ink:#0b0b0c;--line:#0b0b0c;--muted:#76767a;--hair:rgba(11,11,12,.14);--glass-bg:rgba(255,255,255,.7);--glass-edge:rgba(11,11,12,.1);--disc-body:rgba(255,255,255,.55)}
 .plate::before,.plate::after{display:none}
-h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.035em;line-height:1}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.035em;line-height:1}
 .mono{font:400 12px/1.5 var(--mono);color:var(--muted)}
 .nav{position:sticky;top:0;z-index:20;padding:18px 0}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center}
 .nav a{text-decoration:none;font-size:14px}
 .lockup{display:flex;align-items:center;gap:12px}
-.lockup .word{font:400 24px/1 var(--display);letter-spacing:-.04em}
+.lockup .word{font:500 24px/1 var(--display);letter-spacing:-.04em}
 
 .hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-bottom:60px}
 .portal{aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;box-shadow:0 0 0 1px var(--hair),0 0 120px -20px rgba(122,92,255,.45)}
@@ -90,7 +90,7 @@ h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.035em;line-
       <span class="mono">Автор картины<b style="color:var(--ink)">Константин Кузнецов</b></span>
       <span class="mono">Год<b style="color:var(--ink)">1926</b></span>
       <span class="mono">Вместе с<b style="color:var(--ink)">Фонд Константина Кузнецова</b></span>
-      <span class="mono">Объект<b style="color:var(--ink)">диск Ø 120 мм, коробка с окном</b></span>
+      <span class="mono">Объект<b style="color:var(--ink)">диск Ø124 мм, коробка с окном</b></span>
     </div>
   </div>
 </div></section>
@@ -127,7 +127,7 @@ h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.035em;line-
 </div></section>
 
 <script>window.GLASS_THEME={stroke:'var(--line)',body:'var(--disc-body)',texture:'pale'};</script>
-<script src="assets/glass.js?v=1"></script>
+<script src="assets/glass.js?v=2"></script>
 <script>
 // светлые секции: здесь базовая тема тёмная, поэтому переключаем класс light
 (function(){const s=[...document.querySelectorAll('[data-theme]')];const u=()=>{const m=innerHeight/2;let t='dark';for(const x of s){const r=x.getBoundingClientRect();if(r.top<m&&r.bottom>m)t=x.dataset.theme}document.body.classList.toggle('light',t==='light');document.body.classList.remove('dark')};addEventListener('scroll',u,{passive:true});u()})();
