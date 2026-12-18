@@ -72,3 +72,33 @@ canvas.matrix{image-rendering:pixelated;display:block}
 /* итерация 2: толстое стекло */
 .glass{position:relative;aspect-ratio:1;color:var(--line)}
 .glass-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+
+/* изделие «как в жизни» на чёрном: толщина, полированная кромка, радуга записи, гравировка, свет */
+.scene{position:relative;overflow:hidden;background:radial-gradient(70% 55% at 50% 64%,#17161d 0%,#070708 70%);perspective:1500px;border-radius:32px;min-height:620px;isolation:isolate;color:#f1f0ec}
+.scene .p3d{position:absolute;left:50%;top:56%;width:min(500px,80%);aspect-ratio:1;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(60deg) rotateZ(-20deg);z-index:2}
+.scene .p3d>*{position:absolute;inset:0;border-radius:50%}
+.scene .face{width:100%;height:100%;overflow:visible}
+.scene .edge{border:1px solid rgba(205,220,255,.08)}
+.scene .edge::after{content:"";position:absolute;inset:calc(50% - var(--hole));border-radius:50%;border:1px solid rgba(205,220,255,.07)}
+.scene .edge.bottom{border-color:rgba(215,225,255,.32);box-shadow:0 0 40px rgba(122,92,255,.28)}
+.scene .streak{mix-blend-mode:screen;opacity:.95;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  background:conic-gradient(from var(--s,0deg),transparent 0deg 66deg,rgba(255,70,70,.85) 72deg,rgba(255,216,77,.85) 77deg,rgba(77,255,136,.85) 82deg,rgba(77,195,255,.85) 87deg,rgba(154,107,255,.85) 92deg,transparent 99deg 246deg,rgba(255,70,70,.6) 252deg,rgba(255,216,77,.6) 257deg,rgba(77,255,136,.6) 262deg,rgba(77,195,255,.6) 267deg,rgba(154,107,255,.6) 272deg,transparent 279deg),
+  conic-gradient(from calc(var(--s,0deg) + 40deg),rgba(255,80,80,.16),rgba(255,220,80,.16),rgba(80,255,140,.16),rgba(80,200,255,.16),rgba(150,100,255,.16),rgba(255,80,80,.16))}
+.scene .rim{background:conic-gradient(from var(--l,0deg),rgba(255,255,255,.95) 0deg,rgba(255,255,255,.25) 25deg,transparent 70deg 150deg,rgba(255,255,255,.55) 180deg,rgba(255,255,255,.1) 205deg,transparent 250deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 97.4%,#000 98.3%,#000 99.6%,transparent 100%);mask:radial-gradient(closest-side,transparent 97.4%,#000 98.3%,#000 99.6%,transparent 100%)}
+.scene .p3d>.focus{inset:auto;width:2px;height:2px;margin:-1px 0 0 -1px}
+.scene .floor{position:absolute;left:50%;top:60%;width:72%;height:34%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(122,92,255,.32),rgba(122,92,255,.08) 60%,transparent);filter:blur(18px);z-index:1}
+.scene .laser{position:absolute;left:0;top:0;width:2px;margin-left:-1px;background:linear-gradient(rgba(0,210,106,0),#00d26a 35%,#9dffc8);box-shadow:0 0 12px #00d26a,0 0 2px #fff;z-index:3;pointer-events:none}
+.scene .flare{position:absolute;left:0;top:0;width:0;height:0;z-index:4;pointer-events:none}
+.scene .flare::before{content:"";position:absolute;left:-70px;top:-70px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#fff 0,#c8ffe0 5%,rgba(0,210,106,.6) 13%,rgba(0,210,106,0) 55%)}
+.scene .flare::after{content:"";position:absolute;left:-170px;top:-1px;width:340px;height:2px;background:linear-gradient(90deg,transparent,rgba(120,255,180,.9),transparent);box-shadow:0 0 8px #00d26a;transform:rotate(-14deg)}
+.scene .rays3d{position:absolute;left:0;top:0;width:0;height:0;z-index:1;pointer-events:none}
+.scene .rays3d::before{content:"";position:absolute;left:-800px;top:-800px;width:1600px;height:1600px;border-radius:50%;
+  background:conic-gradient(from -64deg,transparent 0deg,rgba(195,180,255,.22) 5deg,transparent 10deg 22deg,rgba(150,255,200,.17) 25deg,transparent 29deg 44deg,rgba(225,215,255,.24) 50deg,transparent 57deg 70deg,rgba(195,180,255,.15) 75deg,transparent 80deg 96deg,rgba(150,255,200,.13) 101deg,transparent 105deg 128deg,transparent 360deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 22%,transparent 55%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 22%,transparent 55%);filter:blur(5px);animation:raysSway 14s ease-in-out infinite alternate}
+.scene .rays3d::after{content:"";position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(185,166,255,.25) 30%,transparent 70%)}
+@keyframes raysSway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.scene .cap{position:absolute;left:24px;bottom:20px;right:24px;z-index:5;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 12px/1.5 var(--mono);color:#8d8c92}
+.scene .tag{position:absolute;left:24px;top:20px;z-index:5;font:400 12px/1.5 var(--mono);color:#8d8c92}
+@media (max-width:640px){.scene{min-height:440px}.scene .p3d{width:88%}.scene .cap span+span{display:none}}
+@media (prefers-reduced-motion:reduce){.scene .rays3d::before{animation:none}}

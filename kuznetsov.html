@@ -7,7 +7,7 @@
 <title>nasteklo — проект: Константин Кузнецов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=5">
+<link rel="stylesheet" href="assets/base.css?v=6">
 <style>
 :root{--bg:#070708;--ink:#f1f0ec;--line:#f1f0ec;--muted:#8d8c92;--hair:rgba(255,255,255,.14);--laser:#00d26a;--read:#7a5cff;
   --glass-bg:rgba(24,24,27,.62);--glass-edge:rgba(255,255,255,.1);--glass-blur:30px;--glass-sat:1.15;--glass-shadow:0 30px 70px -30px rgba(0,0,0,.9);--disc-body:rgba(20,20,24,.6);
@@ -35,7 +35,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.035em;line-
 .story{padding:110px 0;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 .story h2{font-size:clamp(34px,4.6vw,64px);margin-bottom:24px}
 .story p{max-width:500px;margin-top:14px}
-.story .print{position:relative;width:min(480px,100%);justify-self:center}
+.story{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
 .story .zone{position:absolute;left:50%;top:50%;width:30.5%;aspect-ratio:1;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .story .zone img{width:44%;aspect-ratio:1;object-fit:cover;border-radius:50%;filter:grayscale(1) contrast(1.1)}
 .story .zone b{font:400 9px/1.2 var(--display);margin-top:5px}
@@ -95,14 +95,11 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.035em;line-
   </div>
 </div></section>
 
-<section data-theme="light"><div class="wrap story">
+<section data-theme="dark"><div class="wrap story">
   <div><span class="mono">Что внутри</span><h2 style="margin-top:16px">Картина, портрет и&nbsp;подпись — на одном стекле</h2>
-    <p>В центре — кастомная зона: портрет художника, название картины и знак. Вокруг — данные: цифровая копия картины, записанная слоями. На свету эти участки дают радугу.</p>
-    <p>QR-код ведёт к странице картины. Диск не нужно ничем питать: запись остаётся в стекле, даже если пройдёт огонь и вода.</p></div>
-  <div class="print">
-    <div class="glass" data-frag="view" data-max="0.25" data-spin="0.03" data-idle="1" data-glass='{"seed":21,"frags":[{"type":"iri","a0":10,"a1":84,"r0":44,"r1":100},{"type":"img","src":"video/kuznetsov.jpg","a0":104,"a1":170,"r0":52,"r1":102},{"type":"iri","a0":190,"a1":250,"r0":38.2,"r1":88},{"type":"fill","color":"#00d26a","a0":262,"a1":270,"r0":66,"bands":1},{"type":"iri","a0":290,"a1":340,"r0":60}]}'></div>
-    <div class="zone"><img src="video/kuznetsov.jpg" alt=""><b>Вид на Нотр-Дам</b><span>К. Кузнецов · 1926</span></div>
-  </div>
+    <p>Сверху слева — гравировка: знак, название картины, имя художника, портрет и QR-код, который ведёт к изображению в полном разрешении. Вокруг — данные: цифровая копия картины, записанная слоями внутри стекла. На свету эти участки дают радугу.</p>
+    <p>Диск не нужно ничем питать: запись остаётся в стекле, даже если пройдёт огонь и вода.</p></div>
+  <div class="scene" data-product3d data-hole="15" style="min-height:560px"><div class="floor"></div><span class="tag">Ø124 × 4 мм · отверстие Ø15</span></div>
 </div></section>
 
 <section data-theme="dark"><div class="wrap process">
@@ -127,7 +124,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.035em;line-
 </div></section>
 
 <script>window.GLASS_THEME={stroke:'var(--line)',body:'var(--disc-body)',texture:'pale'};</script>
-<script src="assets/glass.js?v=2"></script>
+<script src="assets/glass.js?v=5"></script>
+<script src="assets/product.js?v=2"></script>
 <script>
 // светлые секции: здесь базовая тема тёмная, поэтому переключаем класс light
 (function(){const s=[...document.querySelectorAll('[data-theme]')];const u=()=>{const m=innerHeight/2;let t='dark';for(const x of s){const r=x.getBoundingClientRect();if(r.top<m&&r.bottom>m)t=x.dataset.theme}document.body.classList.toggle('light',t==='light');document.body.classList.remove('dark')};addEventListener('scroll',u,{passive:true});u()})();

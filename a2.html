@@ -7,7 +7,7 @@
 <title>nasteklo — «Луч», итерация 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=5">
+<link rel="stylesheet" href="assets/base.css?v=6">
 <style>
 :root{
   --bg:#ffffff;--ink:#0b0b0c;--line:#0b0b0c;--muted:#76767a;--soft:#f2f2f0;--hair:rgba(11,11,12,.14);
@@ -86,7 +86,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;letter-spacing:-.035em;li
 @media (max-width:860px){.states{grid-template-columns:minmax(0,1fr)}}
 .print-svg{width:min(420px,92%);height:auto}
 .boxv{width:min(320px,78%);aspect-ratio:1;border-radius:20px;position:relative;display:grid;place-items:center;background:#070708;box-shadow:0 40px 60px -40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
-.boxv .win{width:70%;aspect-ratio:1;border-radius:50%;background:#000;box-shadow:inset 0 6px 18px rgba(0,0,0,.6);display:grid;place-items:center}
+.boxv .win{width:74%;aspect-ratio:1;border-radius:50%;background:#0b0b0d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);display:grid;place-items:center}
 .boxv .win .glass{width:92%}
 .boxv>svg{position:absolute;right:16px;top:16px;width:34px;height:34px;color:#e9e9e9}
 
@@ -253,11 +253,11 @@ body.dark .beam{opacity:1}
 <section class="wrap cover">
   <div><span class="chip">Итерация 2 · после встречи 13 декабря</span><h1 style="margin-top:22px">Луч</h1></div>
   <ul class="changes">
-    <li><i></i><span><b>Объект по чертежу:</b> Ø124 мм, отверстие Ø15. Делаем толще — 15–25 мм с покатыми боками. Кольца вокруг отверстия нет, внутренняя окружность по золотому сечению.</span></li>
+    <li><i></i><span><b>Объект по чертежу:</b> Ø124 × 4 мм, грани мягко скруглены, отверстие Ø15 или Ø25. Никаких колец вокруг отверстия — диск больше не похож на CD.</span></li>
     <li><i></i><span><b>Не CD и не плёнка:</b> сектора разной длины, выходят за край. При прокрутке диск растягивается и ломается.</span></li>
     <li><i></i><span><b>Знаки из процесса:</b> пять однотонных знаков, каждый — шаг реальной установки: объектив, фокус, дорожка, свет, кадр.</span></li>
     <li><i></i><span><b>Инверсия:</b> сайт уходит в чёрное — там видно стекло и зелёный луч. Фиолетовый — только подсветка.</span></li>
-    <li><i></i><span><b>Жидкое стекло</b> как в iOS: меню, кнопки, бургер на телефоне. Видео в секторах — в него можно провалиться.</span></li>
+    <li><i></i><span><b>Лучи из центра:</b> лазер и подсветка бьют из середины диска и проходят между осколками. Изделие показано «как в жизни» на чёрном.</span></li><li><i></i><span><b>Жидкое стекло</b> как в iOS: меню, кнопки, бургер на телефоне. Видео в секторах — в него можно провалиться.</span></li>
     <li><i></i><span><b>Без синего и советского.</b> Пластины матовые, без винтов; на телефоне диск крупный.</span></li>
   </ul>
 </section>
@@ -270,37 +270,31 @@ body.dark .beam{opacity:1}
     <div class="mono">01 — Объект</div>
     <div>
       <div class="two">
-        <div class="tile"><span class="mono">Профиль · по чертежу и толще</span>
-          <svg class="draw" viewBox="0 0 520 330">
-            <line x1="260" y1="14" x2="260" y2="282" stroke="#999" stroke-width=".7" stroke-dasharray="14 3 2 3"/>
-            <g fill="none" stroke="currentColor" stroke-width="1.2">
-              <path d="M237 44 H76 A6 6 0 0 0 76 56 H237 Z M283 44 H444 A6 6 0 0 1 444 56 H283 Z" fill="rgba(0,0,0,.03)"/>
-              <path d="M237 96 H93 A23 23 0 0 0 93 142 H237 Z M283 96 H427 A23 23 0 0 1 427 142 H283 Z" fill="rgba(122,92,255,.06)"/>
-              <path d="M237 182 H108 A38 38 0 0 0 108 258 H237 Z M283 182 H412 A38 38 0 0 1 412 258 H283 Z" fill="rgba(0,210,106,.07)"/>
-            </g>
-            <g stroke="#999" stroke-width=".7"><line x1="70" y1="296" x2="450" y2="296"/><line x1="70" y1="290" x2="70" y2="302"/><line x1="450" y1="290" x2="450" y2="302"/><line x1="237" y1="270" x2="283" y2="270"/></g>
-            <g font-family="IBM Plex Mono" font-size="11" fill="#777">
-              <text x="70" y="34">сейчас · 4 мм, кромка R2</text><text x="462" y="54">4</text>
-              <text x="70" y="88">15 мм · покатые бока</text><text x="462" y="123">15</text>
-              <text x="70" y="174">25 мм · «толстенький»</text><text x="462" y="224">25</text>
-              <text x="226" y="316">Ø124 мм</text><text x="248" y="282" font-size="9">Ø15</text>
-            </g>
+        <div class="tile"><span class="mono">Сечение · по чертежу</span>
+          <svg class="draw" viewBox="0 0 520 320">
+            <line x1="260" y1="34" x2="260" y2="98" stroke="#999" stroke-width=".7" stroke-dasharray="14 3 2 3"/>
+            <path d="M235.8 60 H66.5 A6.45 6.45 0 0 0 66.5 72.9 H235.8 Z M284.2 60 H453.5 A6.45 6.45 0 0 1 453.5 72.9 H284.2 Z" fill="rgba(0,0,0,.04)" stroke="currentColor" stroke-width="1.1"/>
+            <g stroke="#999" stroke-width=".7" fill="none"><line x1="60" y1="96" x2="460" y2="96"/><line x1="60" y1="90" x2="60" y2="102"/><line x1="460" y1="90" x2="460" y2="102"/>
+              <circle cx="66" cy="66.5" r="16" stroke-dasharray="2 2"/><circle cx="284" cy="66.5" r="16" stroke-dasharray="2 2"/><line x1="56" y1="80" x2="110" y2="140"/><line x1="292" y1="80" x2="370" y2="140"/></g>
+            <g font-family="IBM Plex Mono" font-size="11" fill="#777"><text x="60" y="30">Ø124 × 4 мм · кварц JGS-1</text><text x="236" y="114">Ø124</text><text x="318" y="50">Ø15 или Ø25</text><text x="40" y="58">A</text><text x="262" y="46">Б</text></g>
+            <!-- вид А: кромка R2, 5:1 -->
+            <defs><clipPath id="dA"><circle cx="130" cy="220" r="74"/></clipPath><clipPath id="dB"><circle cx="390" cy="220" r="74"/></clipPath></defs>
+            <circle cx="130" cy="220" r="74" fill="#fff" stroke="#bbb" stroke-width=".8"/>
+            <path clip-path="url(#dA)" d="M220 188 H122 A32 32 0 0 0 122 252 H220 Z" fill="rgba(0,0,0,.05)" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="390" cy="220" r="74" fill="#fff" stroke="#bbb" stroke-width=".8"/>
+            <path clip-path="url(#dB)" d="M300 188 H362 L370 196 V244 L362 252 H300 Z" fill="rgba(0,0,0,.05)" stroke="currentColor" stroke-width="1.3"/>
+            <g font-family="IBM Plex Mono" font-size="10" fill="#777"><text x="72" y="310">А · кромка R2, полировка</text><text x="330" y="310">Б · фаска 0,5×45°</text><text x="380" y="226">отверстие</text></g>
           </svg>
         </div>
-        <div class="tile"><span class="mono">Сверху · зоны диска</span>
-          <svg class="draw" viewBox="-130 -118 260 236" style="max-width:340px">
-            <circle r="100" fill="none" stroke="currentColor" stroke-width="1.3"/>
-            <path d="M-29.3 -24.6 L-74.3 -62.3 A97 97 0 0 1 74.3 -62.3 L29.3 -24.6 A38.2 38.2 0 0 0 -29.3 -24.6Z" fill="rgba(0,210,106,.08)" stroke="#999" stroke-width=".6" stroke-dasharray="3 2"/>
-            <circle r="38.2" fill="none" stroke="currentColor" stroke-width=".8"/>
-            <circle r="12.1" fill="none" stroke="currentColor" stroke-width="1.1"/>
-            <g font-family="IBM Plex Mono" font-size="7.5" fill="#777" text-anchor="middle">
-              <text y="-66">кастомная зона</text><text y="-57" font-size="6.5">портрет · подпись · QR · знак</text>
-              <text y="70">данные</text><text y="24" font-size="6.5">Ø15</text><text y="-18" font-size="6.5">R/φ²</text>
-            </g>
+        <div class="tile"><span class="mono">Сверху · два варианта отверстия</span>
+          <svg class="draw" viewBox="0 0 520 300">
+            <circle cx="140" cy="150" r="110" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="140" cy="150" r="13.3" fill="none" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="380" cy="150" r="110" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="380" cy="150" r="22.2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+            <g font-family="IBM Plex Mono" font-size="11" fill="#777" text-anchor="middle"><text x="140" y="290">отверстие Ø15</text><text x="380" y="290">отверстие Ø25</text></g>
           </svg>
         </div>
       </div>
-      <p class="t">По чертежу диск Ø124 мм, отверстие Ø15 с фасками, толщина сейчас 4 мм. Новый — толще, с круглыми боками. Второго кольца у отверстия нет. Кастомная зона — как на диске Кузнецова: сектор сверху, где портрет, подпись, QR и знак. Остальное — данные.</p>
+      <p class="t">Диск — как на чертеже: Ø124 мм, толщина 4 мм, кромка скруглена радиусом 2 мм и отполирована, на отверстии фаски. Отверстие Ø15 или Ø25. Больше никаких окружностей: ни кольца у отверстия, ни внутреннего круга — поэтому диск не читается как CD.</p>
     </div>
   </div>
 
@@ -385,38 +379,31 @@ body.dark .beam{opacity:1}
     <div class="mono">06 — Фрагментация</div>
     <div>
       <div class="states">
-        <div class="tile"><span class="mono">1 · ровный</span><div class="glass" data-frag="fixed" data-p="0" data-idle="1" data-glass='{"seed":5,"frags":[{"type":"iri","a0":8,"a1":70,"r1":100},{"type":"img","src":"img/monet-sunrise.jpg","a0":96,"a1":150,"r0":55,"r1":100},{"type":"fill","color":"#00d26a","a0":170,"a1":186,"r0":70,"r1":100,"bands":1},{"type":"iri","a0":205,"a1":285,"r0":44},{"type":"img","src":"img/earthrise.jpg","a0":300,"a1":340,"r0":62}]}'></div></div>
-        <div class="tile"><span class="mono">2 · растягивается</span><div class="glass" data-frag="fixed" data-p="0.45" data-idle="1" data-glass='{"seed":5,"frags":[{"type":"iri","a0":8,"a1":70,"r1":100},{"type":"img","src":"img/monet-sunrise.jpg","a0":96,"a1":150,"r0":55,"r1":100},{"type":"fill","color":"#00d26a","a0":170,"a1":186,"r0":70,"r1":100,"bands":1},{"type":"iri","a0":205,"a1":285,"r0":44},{"type":"img","src":"img/earthrise.jpg","a0":300,"a1":340,"r0":62}]}'></div></div>
-        <div class="tile black"><span class="mono">3 · ломается</span><div class="glass" style="--disc-body:rgba(20,20,24,.6);color:#f1f0ec" data-frag="fixed" data-p="0.92" data-idle="1" data-glass='{"seed":5,"stroke":"#f1f0ec","texture":"vivid","frags":[{"type":"iri","a0":8,"a1":70,"r1":100},{"type":"img","src":"img/monet-sunrise.jpg","a0":96,"a1":150,"r0":55,"r1":100},{"type":"fill","color":"#00d26a","a0":170,"a1":186,"r0":70,"r1":100,"bands":1},{"type":"iri","a0":205,"a1":285,"r0":44},{"type":"img","src":"img/earthrise.jpg","a0":300,"a1":340,"r0":62}]}'></div></div>
+        <div class="tile"><span class="mono">1 · ровный</span><div class="glass" data-frag="fixed" data-p="0" data-idle="1" data-glass='{"seed":5,"frags":[{"type":"iri","a0":8,"a1":70,"r0":34,"r1":100},{"type":"img","src":"img/monet-sunrise.jpg","a0":96,"a1":150,"r0":55,"r1":100},{"type":"fill","color":"#00d26a","a0":170,"a1":186,"r0":70,"r1":100,"bands":1},{"type":"iri","a0":205,"a1":285,"r0":19,"r1":92},{"type":"img","src":"img/earthrise.jpg","a0":300,"a1":340,"r0":46}]}'></div></div>
+        <div class="tile"><span class="mono">2 · растягивается</span><div class="glass" data-frag="fixed" data-p="0.45" data-idle="1" data-glass='{"seed":5,"frags":[{"type":"iri","a0":8,"a1":70,"r0":34,"r1":100},{"type":"img","src":"img/monet-sunrise.jpg","a0":96,"a1":150,"r0":55,"r1":100},{"type":"fill","color":"#00d26a","a0":170,"a1":186,"r0":70,"r1":100,"bands":1},{"type":"iri","a0":205,"a1":285,"r0":19,"r1":92},{"type":"img","src":"img/earthrise.jpg","a0":300,"a1":340,"r0":46}]}'></div></div>
+        <div class="tile black"><span class="mono">3 · ломается</span><div class="glass" style="--disc-body:rgba(20,20,24,.6);color:#f1f0ec" data-frag="fixed" data-p="0.92" data-idle="1" data-glass='{"seed":5,"stroke":"#f1f0ec","texture":"vivid","raysBase":1,"rays":[{"a":83,"c":"#00d26a"},{"a":195,"c":"#00d26a","w":0.6},{"a":292,"wedge":14,"c":"#7a5cff"},{"a":352,"wedge":10,"c":"#b9a6ff"}],"frags":[{"type":"iri","a0":8,"a1":70,"r0":34,"r1":100},{"type":"img","src":"img/monet-sunrise.jpg","a0":96,"a1":150,"r0":55,"r1":100},{"type":"fill","color":"#00d26a","a0":170,"a1":186,"r0":70,"r1":100,"bands":1},{"type":"iri","a0":205,"a1":285,"r0":19,"r1":92},{"type":"img","src":"img/earthrise.jpg","a0":300,"a1":340,"r0":46}]}'></div></div>
       </div>
-      <p class="t">Сектора разной длины и ширины, начинаются на разной глубине, поэтому диск не выглядит штамповкой. Сверху страницы диск ровный, ниже фрагменты вытягиваются, к концу ломаются на осколки, а фон уходит в чёрное.</p>
+      <p class="t">Сектора разной длины и ширины, начинаются на разной глубине, поэтому диск не выглядит штамповкой. Сверху страницы диск ровный, ниже фрагменты вытягиваются, к концу ломаются на осколки, а фон уходит в чёрное. Из центра бьют лучи — лазер и подсветка проходят между осколками.</p>
     </div>
   </div>
 
   <div class="sec">
-    <div class="mono">07 — Носители</div>
-    <div class="two">
-      <div class="tile" style="min-height:480px"><span class="mono">Нанесение · 8 градаций серого</span>
-        <svg class="print-svg" viewBox="-108 -108 216 216">
-          <circle r="100" fill="#fff" stroke="#b6b6b6" stroke-width=".8"/>
-          <g id="printData"></g>
-          <circle r="38.2" fill="none" stroke="#dbdbdb" stroke-width=".6"/>
-          <circle r="12.1" fill="var(--soft)" stroke="#929292" stroke-width=".6"/>
-          <!-- кастомная зона: всё по вертикальной оси, строки ровные -->
-          <use href="#mFocus" x="-24" y="-96.5" width="11" height="11" color="#000"/>
-          <text x="-10" y="-88" font-family="Inter Tight" font-size="8.6" font-weight="500" letter-spacing="-.38" fill="#000">nasteklo</text>
-          <image href="img/portrait-8.png" x="-29" y="-80" width="26" height="26"/>
-          <g id="printQR" transform="translate(3 -80)"></g>
-          <g text-anchor="middle">
-            <text y="-46.5" font-family="Inter Tight" font-size="6.6" font-weight="500" letter-spacing="-.2" fill="#000">Вид на Нотр-Дам</text>
-            <text y="-40.6" font-family="IBM Plex Mono" font-size="3.9" fill="#494949">К. КУЗНЕЦОВ · 1926</text>
-          </g>
-        </svg>
-        <p class="mono" style="text-align:center;max-width:380px">Асимметрия — в секторах данных. Кастомная зона собрана по вертикальной оси: знак, портрет и QR, название, подпись. Только 8 серых.</p>
+    <div class="mono">07 — Изделие</div>
+    <div>
+      <div class="scene" data-product3d data-hole="15">
+        <div class="floor"></div>
+        <span class="tag">Как в жизни · на подставке с подсветкой</span>
+        <div class="cap"><span>Ø124 × 4 мм · отверстие Ø15 · гравировка и запись внутри стекла</span><span>наведите курсор — свет и радуга двигаются, как в руках</span></div>
       </div>
-      <div class="tile black" style="min-height:480px"><span class="mono">Коробка · окно в крышке, инверсия</span>
-        <div class="boxv"><svg><use href="#mFocus"/></svg><div class="win"><div class="glass" data-frag="fixed" data-p="0" data-glass='{"seed":2,"stroke":"#f1f0ec","body":"rgba(20,20,24,.7)","texture":"vivid","frags":[{"type":"iri","a0":60,"a1":130,"r0":50},{"type":"iri","a0":150,"a1":200,"r0":38.2,"r1":90},{"type":"iri","a0":220,"a1":300,"r0":60}]}'></div></div></div>
-        <p class="mono" style="text-align:center">знак на крышке — гравировка или тиснение одним цветом</p>
+      <div class="two" style="margin-top:16px">
+        <div class="tile" style="min-height:480px"><span class="mono">Раскладка · печать в 8 градациях серого</span>
+          <svg class="print-svg" data-face="print" data-hole="15"></svg>
+          <p class="mono" style="text-align:center;max-width:400px">Данные — фрагменты разной длины, без общего кольца. Верхняя левая четверть свободна: там ровным блоком по одной вертикали знак, название, подпись, портрет и QR. Луч из знака входит в диск справа сверху и указывает на отверстие.</p>
+        </div>
+        <div class="tile black" style="min-height:480px"><span class="mono">Коробка · окно в крышке</span>
+          <div class="boxv"><svg><use href="#mFocus"/></svg><div class="win"><svg data-face="glass" data-hole="15" style="width:92%;height:auto"></svg></div></div>
+          <p class="mono" style="text-align:center">знак на крышке — гравировка или тиснение одним цветом</p>
+        </div>
       </div>
     </div>
   </div>
@@ -427,7 +414,7 @@ body.dark .beam{opacity:1}
       <div class="phones">
         <div class="phone"><div class="screen">
           <span class="island"></span>
-          <div class="glass" data-frag="fixed" data-p="0.3" data-idle="4" data-glass='{"seed":11,"frags":[{"type":"iri","a0":6,"a1":62,"r0":44,"r1":100},{"type":"img","src":"video/kuznetsov.jpg","a0":76,"a1":128,"r0":52,"r1":104},{"type":"fill","color":"#00d26a","a0":140,"a1":151,"r0":66,"r1":100,"bands":1},{"type":"img","src":"img/monet-sunrise.jpg","a0":166,"a1":214,"r0":38.2,"r1":88},{"type":"iri","a0":228,"a1":290,"r0":60,"r1":100},{"type":"img","src":"img/earthrise.jpg","a0":302,"a1":338,"r0":48,"r1":96}]}'></div>
+          <div class="glass" data-frag="fixed" data-p="0.3" data-idle="4" data-glass='{"seed":11,"frags":[{"type":"iri","a0":6,"a1":62,"r0":44,"r1":100},{"type":"img","src":"video/kuznetsov.jpg","a0":76,"a1":128,"r0":52,"r1":104},{"type":"fill","color":"#00d26a","a0":140,"a1":151,"r0":66,"r1":100,"bands":1},{"type":"img","src":"img/monet-sunrise.jpg","a0":166,"a1":214,"r0":19,"r1":88},{"type":"iri","a0":228,"a1":290,"r0":60,"r1":100},{"type":"img","src":"img/earthrise.jpg","a0":302,"a1":338,"r0":22,"r1":96}]}'></div>
           <h5>Свет, записанный в&nbsp;стекло</h5>
           <div class="pnav lg light liquid"><span class="lockup" style="gap:8px"><svg style="width:24px;height:24px"><use href="#mFocus"/></svg><span class="word">nasteklo</span></span><span class="lgbtn burger lg light liquid"><i></i><i></i></span></div>
           <span class="cta lgbtn lg light liquid"><span class="dot"></span>Выбрать подарок</span>
@@ -470,7 +457,7 @@ body.dark .beam{opacity:1}
   <div class="stage">
     <h3>Свет, записанный в&nbsp;стекло</h3>
     <div class="beam"></div>
-    <div class="glass" data-frag="scope" data-spin="0.03" data-idle="2.5" data-glass='{"seed":11,"spread":1.4,"frags":[{"type":"iri","a0":6,"a1":62,"r0":44,"r1":100},{"type":"video","src":"video/write.webm","poster":"video/write.jpg","a0":76,"a1":128,"r0":52,"r1":104,"href":"kuznetsov.html"},{"type":"fill","color":"#00d26a","a0":140,"a1":151,"r0":66,"r1":100,"bands":1},{"type":"img","src":"img/monet-sunrise.jpg","a0":166,"a1":214,"r0":38.2,"r1":88},{"type":"iri","a0":228,"a1":290,"r0":60,"r1":100},{"type":"img","src":"img/earthrise.jpg","a0":302,"a1":338,"r0":48,"r1":96},{"type":"fill","color":"#7a5cff","a0":344,"a1":352,"r0":74,"r1":100,"bands":1}]}'><div class="glass-lens"></div></div>
+    <div class="glass" data-frag="scope" data-spin="0.03" data-idle="2.5" data-glass='{"seed":11,"spread":1.4,"rays":[{"a":69,"c":"#00d26a","w":1.1},{"a":158,"c":"#00d26a","w":0.6,"len":320},{"a":296,"c":"#00d26a","w":0.8},{"a":134,"wedge":12,"c":"#7a5cff"},{"a":221,"wedge":10,"c":"#b9a6ff"},{"a":359,"wedge":14,"c":"#7a5cff"}],"frags":[{"type":"iri","a0":6,"a1":62,"r0":30,"r1":100},{"type":"video","src":"video/write.webm","poster":"video/write.jpg","a0":76,"a1":128,"r0":52,"r1":104,"href":"kuznetsov.html"},{"type":"fill","color":"#00d26a","a0":140,"a1":151,"r0":66,"r1":100,"bands":1},{"type":"img","src":"img/monet-sunrise.jpg","a0":166,"a1":214,"r0":24,"r1":88},{"type":"iri","a0":228,"a1":290,"r0":60,"r1":100},{"type":"img","src":"img/earthrise.jpg","a0":302,"a1":338,"r0":22,"r1":96},{"type":"fill","color":"#7a5cff","a0":344,"a1":352,"r0":74,"r1":100,"bands":1}]}'><div class="glass-lens"></div></div>
     <div class="lead plate"><p>Сувениры и подарки из толстого кварцевого стекла. Лазер записывает внутри портрет, письмо или целую картину, и они остаются там навсегда.</p><a class="btn" href="#"><span class="dot"></span>Выбрать подарок</a></div>
     <span class="scroll-hint mono">прокрутите ↓</span>
   </div>
@@ -484,11 +471,11 @@ body.dark .beam{opacity:1}
       <div class="plate"><span class="mono">Искусство · 2026</span><h4>Картина Константина Кузнецова в стекле</h4><p>«Вид на Нотр-Дам и остров Сите в закатном освещении», 1926. Копия картины, портрет художника и QR-код на одном диске — вместе с Фондом Константина Кузнецова.</p><a class="go" href="kuznetsov.html"><i></i>Открыть проект</a></div>
     </article>
     <article class="item">
-      <div class="glass" data-frag="view" data-max="0.42" data-spin="-0.04" data-angle="-30" data-glass='{"seed":33,"stroke":"var(--line)","texture":"vivid","frags":[{"type":"img","src":"img/disc-rainbow.jpg","a0":310,"a1":372,"r0":44,"r1":100},{"type":"video","src":"video/glow.webm","poster":"video/glow.jpg","a0":30,"a1":96,"r0":56,"r1":108,"href":"kuznetsov.html"},{"type":"iri","a0":120,"a1":190,"r0":38.2,"r1":82},{"type":"fill","color":"#7a5cff","a0":204,"a1":212,"r0":64,"bands":1},{"type":"iri","a0":230,"a1":292,"r0":70}]}'></div>
+      <div class="glass" data-frag="view" data-max="0.42" data-spin="-0.04" data-angle="-30" data-glass='{"seed":33,"stroke":"var(--line)","texture":"vivid","frags":[{"type":"img","src":"img/disc-rainbow.jpg","a0":310,"a1":372,"r0":44,"r1":100},{"type":"video","src":"video/glow.webm","poster":"video/glow.jpg","a0":30,"a1":96,"r0":56,"r1":108,"href":"kuznetsov.html"},{"type":"iri","a0":120,"a1":190,"r0":17,"r1":82},{"type":"fill","color":"#7a5cff","a0":204,"a1":212,"r0":64,"bands":1},{"type":"iri","a0":230,"a1":292,"r0":70}]}'></div>
       <div class="plate"><span class="mono">История науки · 2026</span><h4>Страницы истории отечественной микроэлектроники</h4><p>Диск об А. Ф. Иоффе и А. И. Шокине — с РХТУ им. Д. И. Менделеева и Фондом перспективных исследований.</p><a class="go" href="#"><i></i>Открыть проект</a></div>
     </article>
     <article class="item">
-      <div class="glass" data-frag="view" data-max="0.42" data-spin="0.04" data-angle="60" data-glass='{"seed":44,"stroke":"var(--line)","texture":"vivid","frags":[{"type":"img","src":"img/proc-track.jpg","a0":0,"a1":96,"r0":38.2,"r1":100},{"type":"video","src":"video/laser.webm","poster":"video/laser.jpg","a0":118,"a1":176,"r0":58,"r1":106,"href":"kuznetsov.html"},{"type":"img","src":"img/proc-read.jpg","a0":198,"a1":262,"r0":50,"r1":94},{"type":"iri","a0":280,"a1":340,"r0":66}]}'></div>
+      <div class="glass" data-frag="view" data-max="0.42" data-spin="0.04" data-angle="60" data-glass='{"seed":44,"stroke":"var(--line)","texture":"vivid","frags":[{"type":"img","src":"img/proc-track.jpg","a0":0,"a1":96,"r0":22,"r1":100},{"type":"video","src":"video/laser.webm","poster":"video/laser.jpg","a0":118,"a1":176,"r0":58,"r1":106,"href":"kuznetsov.html"},{"type":"img","src":"img/proc-read.jpg","a0":198,"a1":262,"r0":50,"r1":94},{"type":"iri","a0":280,"a1":340,"r0":66}]}'></div>
       <div class="plate"><span class="mono">Лаборатория</span><h4>Как свет записывают в стекло</h4><p>Зелёный лазер пишет точку за точкой, диск вращается, запись ложится кольцом. Читают её светом снизу — камера видит страницы кода.</p><a class="go" href="#"><i></i>Смотреть процесс</a></div>
     </article>
   </div>
@@ -496,18 +483,25 @@ body.dark .beam{opacity:1}
 
 <section data-theme="light">
   <div class="wrap object">
-    <div><span class="mono">Объект</span><h3 style="margin:18px 0 24px">Толстое стекло, которое приятно держать</h3>
-      <p style="max-width:460px">Кварцевый диск Ø124 мм с круглыми боками. Сверху — кастомная зона: портрет, подпись, знак. Вокруг — записанные данные, которые на свету дают радугу. Стоит на подставке с подсветкой или лежит в коробке с окном.</p></div>
+    <div><span class="mono">Объект</span><h3 style="margin:18px 0 24px">Стекло, которое приятно держать</h3>
+      <p style="max-width:460px">Кварцевый диск Ø124 × 4 мм, грани мягко скруглены и отполированы. На стекле гравировка: знак, имя, портрет. Записанные внутри данные на свету дают радугу. Стоит на подставке с подсветкой или лежит в коробке с окном.</p></div>
     <svg viewBox="0 0 560 300" aria-hidden="true">
-      <defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#eef0f3"/><stop offset="1" stop-color="#dfe2e8"/></linearGradient></defs>
-      <ellipse cx="280" cy="150" rx="250" ry="70" fill="url(#gl)" stroke="currentColor" stroke-width="1.2"/>
-      <ellipse cx="280" cy="128" rx="250" ry="70" fill="rgba(255,255,255,.85)" stroke="currentColor" stroke-width="1.2"/>
-      <ellipse cx="280" cy="128" rx="30" ry="8.5" fill="#fff" stroke="currentColor" stroke-width=".9"/>
-      <ellipse cx="280" cy="128" rx="96" ry="27" fill="none" stroke="currentColor" stroke-width=".6" opacity=".5"/>
-      <path d="M120 100 A250 70 0 0 1 240 66" fill="none" stroke="#7a5cff" stroke-width="2.5" opacity=".6"/>
-      <line x1="560" y1="0" x2="330" y2="96" stroke="#00d26a" stroke-width="2.2"/>
-      <circle cx="330" cy="96" r="4" fill="#00d26a"/>
-      <g font-family="IBM Plex Mono" font-size="11" fill="#777"><text x="230" y="80">кастомная зона</text><text x="30" y="250">Ø124 мм · 15–25 мм · отверстие Ø15</text></g>
+      <defs>
+        <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e9ecf1"/><stop offset="1" stop-color="#cfd4dc"/></linearGradient>
+        <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1f3f6"/></linearGradient>
+        <filter id="soft" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
+      </defs>
+      <ellipse cx="280" cy="170" rx="246" ry="64" fill="rgba(0,0,0,.08)" filter="url(#soft)"/>
+      <path d="M32 128 A248 70 0 0 0 528 128 L528 140 A248 70 0 0 1 32 140 Z" fill="url(#gl)"/>
+      <path d="M32 134 A248 70 0 0 0 528 134" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+      <ellipse cx="280" cy="128" rx="248" ry="70" fill="url(#gt)" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M48 112 A240 64 0 0 1 300 60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+      <ellipse cx="280" cy="128" rx="27" ry="7.6" fill="var(--bg)" stroke="currentColor" stroke-width=".9"/>
+      <path d="M253 128 A27 7.6 0 0 0 307 128 L307 133 A27 7.6 0 0 1 253 133 Z" fill="rgba(0,0,0,.06)"/>
+      <path d="M150 168 A248 70 0 0 0 220 195" fill="none" stroke="#7a5cff" stroke-width="6" opacity=".22" filter="url(#soft)"/>
+      <line x1="560" y1="0" x2="318" y2="112" stroke="#00d26a" stroke-width="2.2"/>
+      <circle cx="318" cy="112" r="4" fill="#00d26a"/>
+      <g font-family="IBM Plex Mono" font-size="11" fill="#777"><text x="30" y="250">Ø124 × 4 мм · грани скруглены R2 · отверстие Ø15 или Ø25</text></g>
     </svg>
   </div>
   <div class="wrap formats">
@@ -530,7 +524,7 @@ body.dark .beam{opacity:1}
       </div>
       <p class="mono" style="margin-top:34px">Вместе с РХТУ им. Д. И. Менделеева, ИОФ РАН и Фондом перспективных исследований</p>
     </div>
-    <div class="glass" data-frag="view" data-max="0.3" data-spin="0.06" data-glass='{"seed":7,"stroke":"var(--line)","texture":"vivid","frags":[{"type":"video","src":"video/furnace.webm","poster":"video/furnace.jpg","a0":-40,"a1":70,"r0":38.2,"r1":102},{"type":"img","src":"img/proc-focus.jpg","a0":90,"a1":150,"r0":56},{"type":"video","src":"video/write.webm","poster":"video/write.jpg","a0":170,"a1":262,"r0":46,"r1":98},{"type":"fill","color":"#00d26a","a0":280,"a1":290,"r0":70,"bands":1}]}'></div>
+    <div class="glass" data-frag="view" data-max="0.3" data-spin="0.06" data-glass='{"seed":7,"stroke":"var(--line)","texture":"vivid","frags":[{"type":"video","src":"video/furnace.webm","poster":"video/furnace.jpg","a0":-40,"a1":70,"r0":20,"r1":102},{"type":"img","src":"img/proc-focus.jpg","a0":90,"a1":150,"r0":56},{"type":"video","src":"video/write.webm","poster":"video/write.jpg","a0":170,"a1":262,"r0":46,"r1":98},{"type":"fill","color":"#00d26a","a0":280,"a1":290,"r0":70,"bands":1}]}'></div>
   </div>
 </section>
 
@@ -547,25 +541,10 @@ body.dark .beam{opacity:1}
 </div></footer>
 
 <script>window.GLASS_THEME={stroke:'var(--line)',body:'var(--disc-body)',texture:'pale'};</script>
-<script src="assets/glass.js?v=2"></script>
+<script src="assets/glass.js?v=5"></script>
+<script src="assets/product.js?v=2"></script>
 <script>
 if(location.hash==='#menu')document.body.classList.add('menu');   // открыть меню сразу — для показа
-/* печать на диске: сектора данных в 8 серых + QR (детерминированный узор) */
-(function(){
-  const NS='http://www.w3.org/2000/svg', rad=a=>(a-90)*Math.PI/180, pt=(r,a)=>[r*Math.cos(rad(a)),r*Math.sin(rad(a))];
-  const sec=(r0,r1,a0,a1)=>{const L=a1-a0>180?1:0,[x0,y0]=pt(r1,a0),[x1,y1]=pt(r1,a1),[x2,y2]=pt(r0,a1),[x3,y3]=pt(r0,a0);
-    return `M${x0},${y0}A${r1},${r1} 0 ${L} 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 ${L} 0 ${x3},${y3}Z`};
-  const g=document.getElementById('printData');
-  [[62,124,44,96,'#dbdbdb'],[131,146,70,98,'#6d6d6d'],[156,214,40,86,'#b6b6b6'],[221,233,56,100,'#494949'],[242,292,46,94,'#929292'],[298,303,64,90,'#242424'],[84,102,40,56,'#929292']]
-    .forEach(([a0,a1,r0,r1,c])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',sec(r0,r1,a0,a1));p.setAttribute('fill',c);g.appendChild(p)});
-  const q=document.getElementById('printQR'), N=21, s=26/N; let x=7;
-  const rnd=()=>(x=(x*9301+49297)%233280)/233280;
-  const F=[[0,0],[N-7,0],[0,N-7]];
-  const fin=(i,j)=>{for(const [a,b] of F){if(i>=a&&i<a+7&&j>=b&&j<b+7){const u=i-a,v=j-b;return u==0||v==0||u==6||v==6||(u>1&&u<5&&v>1&&v<5)}}return null};
-  let d='';for(let j=0;j<N;j++)for(let i=0;i<N;i++){const f=fin(i,j);const on=f===null?rnd()>.52:f;if(on)d+=`M${(i*s).toFixed(3)},${(j*s).toFixed(3)}h${s.toFixed(3)}v${s.toFixed(3)}h-${s.toFixed(3)}z`}
-  const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','#000');q.appendChild(p);
-})();
-
 /* жидкое стекло: карта смещения для скруглённого прямоугольника — у края стекло преломляет и чуть увеличивает фон */
 (function(){
   if(!/Chrome\//.test(navigator.userAgent)) return;   // Chrome, Edge, Android; Safari остаётся с размытием

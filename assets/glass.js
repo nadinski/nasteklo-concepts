@@ -66,9 +66,9 @@
     const o = Object.assign({
       inner: 100 / (PHI * PHI),       // ≈ 38.2 — внутренняя окружность по золотому сечению
       hole: 100 * 15 / 124,           // отверстие Ø15 при Ø124 — по чертежу (0 — без отверстия)
-      innerLine: true, stroke: T.stroke || 'currentColor', strokeW: .5,
+      innerLine: false, stroke: T.stroke || 'currentColor', strokeW: .5,
       body: T.body || 'rgba(255,255,255,.5)', texture: T.texture || 'pale',
-      bevel: true, frags: [], seed: 3, spread: 1
+      bevel: true, frags: [], seed: 3, spread: 1, rays: null, raysBase: .45
     }, JSON.parse(host.dataset.glass || '{}'));
     const id = 'g' + (++uid);
     const svg = el('svg', { viewBox: '-130 -130 260 260', class: 'glass-svg', 'aria-hidden': 'true' });
@@ -80,6 +80,29 @@
      [.975, T.bevel3 || 'rgba(255,255,255,.95)'], [.995, T.bevel4 || 'rgba(0,0,0,.28)'], [1, T.bevel5 || 'rgba(0,0,0,.4)']]
       .forEach(([o2, c]) => el('stop', { offset: o2, 'stop-color': c }, bev));
 
+    // лучи из центра: лазер (тонкая линия) и прожектор (мягкий клин). Свет не вращается вместе с диском
+    let raysG = null;
+    if (o.rays) {
+      const gl = el('filter', { id: id + 'gl', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+      el('feGaussianBlur', { stdDeviation: 1.4, result: 'b' }, gl);
+      const mg = el('feMerge', {}, gl); el('feMergeNode', { in: 'b' }, mg); el('feMergeNode', { in: 'SourceGraphic' }, mg);
+      raysG = el('g', { class: 'rays', 'pointer-events': 'none' }, svg);
+      o.rays.forEach((r, i) => {
+        const L = r.len || 420, c = r.c || '#00d26a';
+        if (r.wedge) {
+          const gid = `${id}rg${i}`, rg = el('radialGradient', { id: gid, cx: 0, cy: 0, r: L, gradientUnits: 'userSpaceOnUse' }, defs);
+          el('stop', { offset: 0, 'stop-color': c, 'stop-opacity': .55 }, rg); el('stop', { offset: .35, 'stop-color': c, 'stop-opacity': .16 }, rg); el('stop', { offset: 1, 'stop-color': c, 'stop-opacity': 0 }, rg);
+          const [x1, y1] = pt(L, r.a - r.wedge / 2), [x2, y2] = pt(L, r.a + r.wedge / 2);
+          el('path', { d: `M0,0L${x1.toFixed(1)},${y1.toFixed(1)}L${x2.toFixed(1)},${y2.toFixed(1)}Z`, fill: `url(#${gid})` }, raysG);
+        } else {
+          const [x0, y0] = pt(r.r0 ?? 4, r.a), [x1, y1] = pt(L, r.a);
+          el('line', { x1: x0.toFixed(1), y1: y0.toFixed(1), x2: x1.toFixed(1), y2: y1.toFixed(1), stroke: c, 'stroke-width': r.w || .9, 'stroke-linecap': 'round', filter: `url(#${id}gl)` }, raysG);
+        }
+      });
+      const cg = el('radialGradient', { id: id + 'cg', cx: 0, cy: 0, r: 26, gradientUnits: 'userSpaceOnUse' }, defs);
+      el('stop', { offset: 0, 'stop-color': '#fff', 'stop-opacity': .9 }, cg); el('stop', { offset: .25, 'stop-color': '#c9ffe3', 'stop-opacity': .45 }, cg); el('stop', { offset: 1, 'stop-color': '#00d26a', 'stop-opacity': 0 }, cg);
+      host._glow = el('circle', { r: 26, fill: `url(#${id}cg)`, opacity: 0 }, svg);
+    }
     const rot = el('g', { class: 'rot' }, svg);
     const h0 = o.hole;
     const ring = r => `M${r},0A${r},${r} 0 1 0 ${-r},0A${r},${r} 0 1 0 ${r},0Z`;
@@ -90,7 +113,7 @@
     const bands = [], upright = [], videos = [];
     o.frags.forEach((f, i) => {
       const k = f.type === 'video' ? 1 : (f.bands || 2);
-      const r0 = f.r0 ?? o.inner, r1 = f.r1 ?? 100;
+      const r0 = f.r0 ?? (o.hole + 4 + rnd() * 30), r1 = f.r1 ?? 100;   // разная глубина — без «кольца» как на CD
       for (let j = 0; j < k; j++) {
         const b0 = r0 + (r1 - r0) * j / k, b1 = r0 + (r1 - r0) * (j + 1) / k;
         const cid = `${id}c${i}_${j}`;
@@ -132,15 +155,12 @@
     const light = el('g', { class: 'light', 'pointer-events': 'none' }, svg);
     if (o.bevel) {
       el('circle', { r: 100, fill: `url(#${id}bv)` }, light);
-      if (o.hole) { // фаска 0,5×45° на отверстии — тонкий светлый и тёмный ободок
-        el('circle', { r: o.hole + .9, fill: 'none', stroke: T.glint || 'rgba(255,255,255,.9)', 'stroke-width': 1.2 }, light);
-        el('circle', { r: o.hole, fill: 'none', stroke: T.bevel5 || 'rgba(0,0,0,.35)', 'stroke-width': .8 }, light);
-      }
+      if (o.hole) el('circle', { r: o.hole, fill: 'none', stroke: 'rgba(255,255,255,.4)', 'stroke-width': .5 }, light);
       el('path', { d: `M${pt(95, -64).join(',')}A95,95 0 0 1 ${pt(95, 8).join(',')}`, fill: 'none', stroke: T.glint || 'rgba(255,255,255,.95)', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, light);
       el('path', { d: `M${pt(93, 150).join(',')}A93,93 0 0 1 ${pt(93, 196).join(',')}`, fill: 'none', stroke: T.glint || 'rgba(255,255,255,.8)', 'stroke-width': 1.2, 'stroke-linecap': 'round', opacity: .7 }, light);
     }
     host.appendChild(svg);
-    Object.assign(host, { _rot: rot, _bands: bands, _upright: upright, _videos: videos, _body: body, _inner: innerC, _light: light });
+    Object.assign(host, { _rays: raysG, _raysBase: o.raysBase, _rot: rot, _bands: bands, _upright: upright, _videos: videos, _body: body, _inner: innerC, _light: light });
     host._spin = parseFloat(host.dataset.spin ?? '0.05');
     host._idle = parseFloat(host.dataset.idle ?? '2');
     host._base = parseFloat(host.dataset.angle ?? '0');
@@ -188,6 +208,8 @@
       h._body.setAttribute('opacity', (1 - e2 * .9).toFixed(3));
       if (h._inner) h._inner.setAttribute('opacity', (.7 * (1 - e1)).toFixed(3));
       h._light.setAttribute('opacity', (1 - e2).toFixed(3));
+      if (h._glow) h._glow.setAttribute('opacity', smooth(.25, .8, p).toFixed(3));
+      if (h._rays) h._rays.setAttribute('opacity', (h._raysBase + (1 - h._raysBase) * smooth(.15, .7, p)) * (.88 + .12 * Math.sin(t / 700)));
       if (h._lens) h._lens.style.opacity = (1 - e2).toFixed(3);
       for (const b of h._bands) {
         const r1 = b.b1 + b.stretch * e1, r0 = b.b0 + b.stretch * e1 * .25 * b.j;
