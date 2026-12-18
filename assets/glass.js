@@ -68,7 +68,7 @@
       hole: 100 * 15 / 124,           // отверстие Ø15 при Ø124 — по чертежу (0 — без отверстия)
       innerLine: false, stroke: T.stroke || 'currentColor', strokeW: .5,
       body: T.body || 'rgba(255,255,255,.5)', texture: T.texture || 'pale',
-      bevel: true, frags: [], seed: 3, spread: 1, rays: null, raysBase: .45
+      bevel: true, frags: [], seed: 3, spread: 1, rays: null, raysBase: .45, raysIn: [.15, .7]
     }, JSON.parse(host.dataset.glass || '{}'));
     const id = 'g' + (++uid);
     const svg = el('svg', { viewBox: '-130 -130 260 260', class: 'glass-svg', 'aria-hidden': 'true' });
@@ -160,7 +160,7 @@
       el('path', { d: `M${pt(93, 150).join(',')}A93,93 0 0 1 ${pt(93, 196).join(',')}`, fill: 'none', stroke: T.glint || 'rgba(255,255,255,.8)', 'stroke-width': 1.2, 'stroke-linecap': 'round', opacity: .7 }, light);
     }
     host.appendChild(svg);
-    Object.assign(host, { _rays: raysG, _raysBase: o.raysBase, _rot: rot, _bands: bands, _upright: upright, _videos: videos, _body: body, _inner: innerC, _light: light });
+    Object.assign(host, { _rays: raysG, _raysBase: o.raysBase, _raysIn: o.raysIn, _rot: rot, _bands: bands, _upright: upright, _videos: videos, _body: body, _inner: innerC, _light: light });
     host._spin = parseFloat(host.dataset.spin ?? '0.05');
     host._idle = parseFloat(host.dataset.idle ?? '2');
     host._base = parseFloat(host.dataset.angle ?? '0');
@@ -208,8 +208,8 @@
       h._body.setAttribute('opacity', (1 - e2 * .9).toFixed(3));
       if (h._inner) h._inner.setAttribute('opacity', (.7 * (1 - e1)).toFixed(3));
       h._light.setAttribute('opacity', (1 - e2).toFixed(3));
-      if (h._glow) h._glow.setAttribute('opacity', smooth(.25, .8, p).toFixed(3));
-      if (h._rays) h._rays.setAttribute('opacity', (h._raysBase + (1 - h._raysBase) * smooth(.15, .7, p)) * (.88 + .12 * Math.sin(t / 700)));
+      if (h._glow) h._glow.setAttribute('opacity', smooth(h._raysIn[0] + .05, h._raysIn[1] + .1, p).toFixed(3));
+      if (h._rays) h._rays.setAttribute('opacity', (h._raysBase + (1 - h._raysBase) * smooth(h._raysIn[0], h._raysIn[1], p)) * (.88 + .12 * Math.sin(t / 700)));
       if (h._lens) h._lens.style.opacity = (1 - e2).toFixed(3);
       for (const b of h._bands) {
         const r1 = b.b1 + b.stretch * e1, r0 = b.b0 + b.stretch * e1 * .25 * b.j;

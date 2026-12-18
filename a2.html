@@ -184,7 +184,13 @@ body.dark .beam{opacity:1}
 
 .object{padding:120px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
 .object h3,.tech h3{font-size:clamp(44px,6vw,88px)}
-.object svg{width:100%}
+.objfig{position:relative;margin:0}
+.objfig .main{width:100%;mix-blend-mode:multiply}
+.objfig .loupe{position:absolute;right:-2%;bottom:6%;width:38%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--hair),0 30px 60px -30px rgba(0,0,0,.35)}
+.objfig .loupe img{width:100%;height:100%;object-fit:cover}
+.objfig .loupe::after{content:"кромка ×10";position:absolute;left:50%;bottom:9%;translate:-50% 0;font:500 11px/1 var(--mono);color:#76767a;background:rgba(255,255,255,.8);padding:5px 9px;border-radius:99px}
+.objfig figcaption{margin-top:14px}
+
 @media (max-width:860px){.object{grid-template-columns:minmax(0,1fr)}}
 .formats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:120px}
 .fmt{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14%;transition:background .4s,color .4s}
@@ -457,7 +463,7 @@ body.dark .beam{opacity:1}
   <div class="stage">
     <h3>Свет, записанный в&nbsp;стекло</h3>
     <div class="beam"></div>
-    <div class="glass" data-frag="scope" data-spin="0.03" data-idle="2.5" data-glass='{"seed":11,"spread":1.4,"rays":[{"a":69,"c":"#00d26a","w":1.1},{"a":158,"c":"#00d26a","w":0.6,"len":320},{"a":296,"c":"#00d26a","w":0.8},{"a":134,"wedge":12,"c":"#7a5cff"},{"a":221,"wedge":10,"c":"#b9a6ff"},{"a":359,"wedge":14,"c":"#7a5cff"}],"frags":[{"type":"iri","a0":6,"a1":62,"r0":30,"r1":100},{"type":"video","src":"video/write.webm","poster":"video/write.jpg","a0":76,"a1":128,"r0":52,"r1":104,"href":"kuznetsov.html"},{"type":"fill","color":"#00d26a","a0":140,"a1":151,"r0":66,"r1":100,"bands":1},{"type":"img","src":"img/monet-sunrise.jpg","a0":166,"a1":214,"r0":24,"r1":88},{"type":"iri","a0":228,"a1":290,"r0":60,"r1":100},{"type":"img","src":"img/earthrise.jpg","a0":302,"a1":338,"r0":22,"r1":96},{"type":"fill","color":"#7a5cff","a0":344,"a1":352,"r0":74,"r1":100,"bands":1}]}'><div class="glass-lens"></div></div>
+    <div class="glass" data-frag="scope" data-spin="0.03" data-idle="2.5" data-glass='{"seed":11,"spread":1.4,"raysBase":0,"raysIn":[0.58,0.78],"rays":[{"a":69,"c":"#00d26a","w":1.1},{"a":158,"c":"#00d26a","w":0.6,"len":320},{"a":296,"c":"#00d26a","w":0.8},{"a":134,"wedge":12,"c":"#7a5cff"},{"a":221,"wedge":10,"c":"#b9a6ff"},{"a":359,"wedge":14,"c":"#7a5cff"}],"frags":[{"type":"iri","a0":6,"a1":62,"r0":30,"r1":100},{"type":"video","src":"video/write.webm","poster":"video/write.jpg","a0":76,"a1":128,"r0":52,"r1":104,"href":"kuznetsov.html"},{"type":"fill","color":"#00d26a","a0":140,"a1":151,"r0":66,"r1":100,"bands":1},{"type":"img","src":"img/monet-sunrise.jpg","a0":166,"a1":214,"r0":24,"r1":88},{"type":"iri","a0":228,"a1":290,"r0":60,"r1":100},{"type":"img","src":"img/earthrise.jpg","a0":302,"a1":338,"r0":22,"r1":96},{"type":"fill","color":"#7a5cff","a0":344,"a1":352,"r0":74,"r1":100,"bands":1}]}'><div class="glass-lens"></div></div>
     <div class="lead plate"><p>Сувениры и подарки из толстого кварцевого стекла. Лазер записывает внутри портрет, письмо или целую картину, и они остаются там навсегда.</p><a class="btn" href="#"><span class="dot"></span>Выбрать подарок</a></div>
     <span class="scroll-hint mono">прокрутите ↓</span>
   </div>
@@ -485,24 +491,11 @@ body.dark .beam{opacity:1}
   <div class="wrap object">
     <div><span class="mono">Объект</span><h3 style="margin:18px 0 24px">Стекло, которое приятно держать</h3>
       <p style="max-width:460px">Кварцевый диск Ø124 × 4 мм, грани мягко скруглены и отполированы. На стекле гравировка: знак, имя, портрет. Записанные внутри данные на свету дают радугу. Стоит на подставке с подсветкой или лежит в коробке с окном.</p></div>
-    <svg viewBox="0 0 560 300" aria-hidden="true">
-      <defs>
-        <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e9ecf1"/><stop offset="1" stop-color="#cfd4dc"/></linearGradient>
-        <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1f3f6"/></linearGradient>
-        <filter id="soft" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
-      </defs>
-      <ellipse cx="280" cy="170" rx="246" ry="64" fill="rgba(0,0,0,.08)" filter="url(#soft)"/>
-      <path d="M32 128 A248 70 0 0 0 528 128 L528 140 A248 70 0 0 1 32 140 Z" fill="url(#gl)"/>
-      <path d="M32 134 A248 70 0 0 0 528 134" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
-      <ellipse cx="280" cy="128" rx="248" ry="70" fill="url(#gt)" stroke="currentColor" stroke-width="1.1"/>
-      <path d="M48 112 A240 64 0 0 1 300 60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-      <ellipse cx="280" cy="128" rx="27" ry="7.6" fill="var(--bg)" stroke="currentColor" stroke-width=".9"/>
-      <path d="M253 128 A27 7.6 0 0 0 307 128 L307 133 A27 7.6 0 0 1 253 133 Z" fill="rgba(0,0,0,.06)"/>
-      <path d="M150 168 A248 70 0 0 0 220 195" fill="none" stroke="#7a5cff" stroke-width="6" opacity=".22" filter="url(#soft)"/>
-      <line x1="560" y1="0" x2="318" y2="112" stroke="#00d26a" stroke-width="2.2"/>
-      <circle cx="318" cy="112" r="4" fill="#00d26a"/>
-      <g font-family="IBM Plex Mono" font-size="11" fill="#777"><text x="30" y="250">Ø124 × 4 мм · грани скруглены R2 · отверстие Ø15 или Ø25</text></g>
-    </svg>
+    <figure class="objfig">
+      <img class="main" src="img/object-disc.jpg" alt="Стеклянный диск Ø124 × 4 мм со скруглёнными гранями">
+      <div class="loupe"><img src="img/object-edge.jpg" alt="Кромка крупно: скругление R2"></div>
+      <figcaption class="mono">Ø124 × 4 мм · кромка скруглена R2 и отполирована · отверстие Ø15 или Ø25</figcaption>
+    </figure>
   </div>
   <div class="wrap formats">
     <div class="fmt reveal"><svg><use href="#mFocus"/></svg><b>Символ</b><span>знак семьи, компании, события</span></div>
@@ -541,7 +534,7 @@ body.dark .beam{opacity:1}
 </div></footer>
 
 <script>window.GLASS_THEME={stroke:'var(--line)',body:'var(--disc-body)',texture:'pale'};</script>
-<script src="assets/glass.js?v=5"></script>
+<script src="assets/glass.js?v=6"></script>
 <script src="assets/product.js?v=2"></script>
 <script>
 if(location.hash==='#menu')document.body.classList.add('menu');   // открыть меню сразу — для показа
