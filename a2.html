@@ -54,6 +54,20 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;letter-spacing:-.035em;li
 .lockup .word{font-size:50px;line-height:1}
 .lockup .cn{font:400 15px/1.2 var(--cn);letter-spacing:.2em;display:block;margin-top:8px;opacity:.75}
 
+/* силуэты по эскизу */
+.sil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.sil button{appearance:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--soft);border-radius:28px;padding:22px 18px 22px;display:flex;flex-direction:column;gap:10px;transition:background-color .3s,color .3s}
+.sil button[aria-pressed=true]{background:#070708;color:#f1f0ec}
+.sil button[aria-pressed=true] .mono{color:#a3a2a8}
+.sil button:focus-visible{outline:2px solid var(--laser);outline-offset:3px}
+.sil .big{width:100%;height:auto;aspect-ratio:1;max-width:150px;align-self:center}
+.sil .sz{display:flex;align-items:flex-end;gap:12px;margin:10px 0 4px}
+.sil b{font:500 21px/1.05 var(--display);letter-spacing:-.03em}
+.sil .d{font-size:14px;line-height:1.42;opacity:.8}
+.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.fit .word{font-size:40px}
+@media (max-width:1100px){.sil{grid-template-columns:repeat(2,minmax(0,1fr))}.fit{grid-template-columns:minmax(0,1fr)}}
+
 /* знак из процесса */
 .proc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
 .step{background:var(--soft);border-radius:28px;padding:16px 16px 20px;display:flex;flex-direction:column;gap:12px;position:relative}
@@ -244,6 +258,12 @@ body.dark .beam{opacity:1}
     <path d="M38.5 31 L61.5 31 L50 68.5 Z" fill="currentColor"/>
   </symbol>
   <!-- 2 · Фокус (основной): луч → линза → клин → точка записи внутри диска -->
+  <!-- силуэты по эскизу заказчика 21.12: один цвет, без линий -->
+  <symbol id="s1" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M87.21 77.04A46 46 0 1 1 90.62 28.40L65.01 42.02A17 17 0 0 1 63.75 59.99ZM40.50 50.00a9.5 9.5 0 1 0 19.0 0a9.5 9.5 0 1 0 -19.0 0Z"/></symbol>
+  <symbol id="s2" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M87.21 77.04A46 46 0 1 1 90.62 28.40L61.48 43.90A13 13 0 1 0 60.52 57.64Z"/></symbol>
+  <symbol id="s3" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M76.17 74.10A41 41 0 1 1 79.20 30.75L56.24 42.96A15 15 0 0 1 55.14 58.82ZM34.50 50.00a8.5 8.5 0 1 0 17.0 0a8.5 8.5 0 1 0 -17.0 0ZM93.17 31.73A41 41 0 0 1 90.14 75.08L69.10 59.79A15 15 0 0 0 70.21 43.93Z"/></symbol>
+  <symbol id="s4" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M88.58 24.95A46 46 0 1 1 75.05 11.42L62.73 37.27ZM40.50 50.00a9.5 9.5 0 1 0 19.0 0a9.5 9.5 0 1 0 -19.0 0Z"/></symbol>
+  <symbol id="s5" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M62.5 94.27A46 46 0 1 0 37.5 94.27L37.5 50A12.5 12.5 0 0 1 62.5 50Z"/></symbol>
   <symbol id="mFocus" viewBox="0 0 100 100">
     <circle cx="50" cy="50" r="41" fill="none" stroke="currentColor" stroke-width="3.4"/>
     <line x1="98" y1="2" x2="78.5" y2="21.5" stroke="currentColor" stroke-width="3.4"/>
@@ -285,7 +305,7 @@ body.dark .beam{opacity:1}
     <li><i></i><span><b>Инверсия:</b> сайт уходит в чёрное — там видно стекло и зелёный луч. Фиолетовый — только подсветка.</span></li>
     <li><i></i><span><b>Лучи из центра:</b> лазер и подсветка бьют из середины диска и проходят между осколками. Изделие показано «как в жизни» на чёрном.</span></li><li><i></i><span><b>Жидкое стекло</b> как в iOS: меню, кнопки, бургер на телефоне. Видео в секторах — в него можно провалиться.</span></li>
     <li><i></i><span><b>Без синего и советского.</b> Пластины матовые, без винтов; на телефоне диск крупный.</span></li>
-  <li><i></i><span><b>Новое, 21 декабря:</b> пять рисунков записи (наложение, дуги, тонкие лучи, слои в объёме) и круглые коды. <a href="#variants">Смотреть</a></span></li></ul>
+  <li><i></i><span><b>Знак проще:</b> пять силуэтов по эскизу заказчика, один цвет и ни одной тонкой линии. <a href="#silhouettes">Смотреть</a></span></li><li><i></i><span><b>Новое, 21 декабря:</b> пять рисунков записи (наложение, дуги, тонкие лучи, слои в объёме) и круглые коды. <a href="#variants">Смотреть</a></span></li></ul>
 </section>
 
 <!-- ================= БРЕНДБУК ================= -->
@@ -327,13 +347,29 @@ body.dark .beam{opacity:1}
   <div class="sec">
     <div class="mono">02 — Знак</div>
     <div>
+      <h3 id="silhouettes" style="font-size:clamp(30px,3.4vw,46px)">Силуэт: пять вариантов по эскизу</h3>
+      <p class="t" style="margin:14px 0 24px">Сплошной диск, отверстие и один вырез. Ни линий, ни мелких деталей, один цвет. Нажмите на знак, чтобы примерить его ниже.</p>
+      <div class="sil" role="group" aria-label="Варианты знака">
+        <button type="button" data-mark="s1" aria-pressed="true"><svg class="big" aria-hidden="true"><use href="#s1"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s1"/></svg><svg style="width:16px;height:16px"><use href="#s1"/></svg></span><span class="mono">1 · по эскизу</span><b>Сектор</b><span class="d">Диск, отверстие и вырезанный сектор. Между отверстием и вырезом осталась тонкая перемычка, как на рисунке.</span></button>
+        <button type="button" data-mark="s2" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s2"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s2"/></svg><svg style="width:16px;height:16px"><use href="#s2"/></svg></span><span class="mono">2 · ещё проще</span><b>Проём</b><span class="d">Вырез доходит до отверстия, и весь знак становится одной фигурой. Самый простой из пяти.</span></button>
+        <button type="button" data-mark="s3" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s3"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s3"/></svg><svg style="width:16px;height:16px"><use href="#s3"/></svg></span><span class="mono">3 · сектор вынут</span><b>Осколок</b><span class="d">Сектор не исчез, а отошёл в сторону. Так же ведёт себя диск на сайте при прокрутке.</span></button>
+        <button type="button" data-mark="s4" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s4"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s4"/></svg><svg style="width:16px;height:16px"><use href="#s4"/></svg></span><span class="mono">4 · узкий вырез</span><b>Луч</b><span class="d">Вырез сужается к отверстию в точку: это луч лазера и место записи. Идея «Фокуса», но силуэтом.</span></button>
+        <button type="button" data-mark="s5" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s5"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s5"/></svg><svg style="width:16px;height:16px"><use href="#s5"/></svg></span><span class="mono">5 · диск и буква</span><b>Буква n</b><span class="d">Вырез смотрит вниз, и диск читается как первая буква названия nasteklo.</span></button>
+      </div>
+      <div class="fit" id="fit">
+        <div class="tile"><span class="mono">С названием</span><div class="lockup"><svg style="width:64px;height:64px"><use href="#s1"/></svg><span class="word">nasteklo</span></div></div>
+        <div class="tile black"><span class="mono">Инверсия</span><div class="lockup"><svg style="width:64px;height:64px"><use href="#s1"/></svg><span class="word">nasteklo</span></div></div>
+        <div class="tile black"><span class="mono">Гравировка на диске</span><svg data-face="glass" data-hole="15" data-mark="s1" style="width:min(300px,100%);height:auto;margin-top:22px"></svg></div>
+      </div>
+
+      <h3 style="font-size:34px;margin:72px 0 18px">Первый круг: «Фокус» и знаки из процесса</h3>
       <div class="two">
-        <div class="tile" style="min-height:340px"><span class="mono">Основной · Фокус</span><div class="lockup"><svg class="mk" style="width:92px;height:92px"><use href="#mFocus"/></svg><span class="word">nasteklo</span></div></div>
+        <div class="tile" style="min-height:340px"><span class="mono">Фокус</span><div class="lockup"><svg class="mk" style="width:92px;height:92px"><use href="#mFocus"/></svg><span class="word">nasteklo</span></div></div>
         <div class="tile black" style="min-height:340px"><span class="mono">Инверсия · гравировка на стекле</span>
           <div style="width:250px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a2a30,#070708 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),inset 10px 14px 30px rgba(255,255,255,.08);display:grid;place-items:center"><svg class="mk" style="width:110px;height:110px;color:#e9e9e9"><use href="#mFocus"/></svg></div></div>
       </div>
 
-      <h3 style="font-size:34px;margin:52px 0 10px">Знак из процесса</h3>
+      <h3 style="font-size:26px;margin:52px 0 10px">Знак из процесса</h3>
       <p style="max-width:680px">Каждый знак — один шаг на установках в лаборатории, от записи до чтения. Знаки собраны из одних и тех же фигур: круг диска, линия луча, линза, клин, точка. У всех одна толщина линии и один цвет, поэтому их можно гравировать и печатать.</p>
       <div class="proc">
         <div class="step"><div class="ph"><img src="img/proc-lens.jpg" alt="Объектив над диском"></div><svg><use href="#mLens"/></svg><span class="mono">1 · запись</span><b>Объектив</b><p>Сверху опускается объектив. Вид сбоку, как на чертеже: луч сходится внутрь стекла.</p></div>
@@ -578,7 +614,12 @@ body.dark .beam{opacity:1}
 <script>window.GLASS_THEME={stroke:'var(--line)',body:'var(--disc-body)',texture:'pale'};</script>
 <script src="assets/glass.js?v=6"></script>
 <script src="assets/qr.js?v=1"></script>
-<script src="assets/product.js?v=4"></script>
+<script src="assets/product.js?v=5"></script>
+<script>
+document.querySelector('.sil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id='#'+b.dataset.mark;
+  document.querySelectorAll('.sil button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('#fit use').forEach(u=>u.setAttribute('href',id))});
+</script>
 <script>
 if(location.hash==='#menu')document.body.classList.add('menu');   // открыть меню сразу — для показа
 /* жидкое стекло: карта смещения для скруглённого прямоугольника — у края стекло преломляет и чуть увеличивает фон */

@@ -132,7 +132,7 @@
     const [bx0, by0] = pt(99, BEAM), [bx1, by1] = pt(H + 4, BEAM);
     el('line', { x1: f2(bx0), y1: f2(by0), x2: f2(bx1), y2: f2(by1), stroke: ink, 'stroke-width': .7 }, gg);
     el('circle', { cx: f2(bx1), cy: f2(by1), r: 1.5, fill: ink }, gg);
-    const u = el('use', { href: '#mFocus', x: -66, y: -61.4, width: 10.5, height: 10.5 }, gg); u.style.color = ink;
+    const u = el('use', { href: '#' + (svg.dataset.mark || 'mFocus'), x: -66, y: -61.4, width: 10.5, height: 10.5 }, gg); u.style.color = ink;
     const T = (x, y, s, w, t, c, fam) => el('text', { x, y, 'font-size': s, 'font-weight': w, 'font-family': fam || 'Inter Tight', 'letter-spacing': fam ? .1 : -s * .035, fill: c }, gg, t);
     T(-53, -52.6, 9, 500, 'nasteklo', ink);
     T(-66, -38.5, 6.3, 500, 'Вид на Нотр-Дам', ink);

@@ -126,7 +126,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.035em;line-
 <script>window.GLASS_THEME={stroke:'var(--line)',body:'var(--disc-body)',texture:'pale'};</script>
 <script src="assets/glass.js?v=6"></script>
 <script src="assets/qr.js?v=1"></script>
-<script src="assets/product.js?v=4"></script>
+<script src="assets/product.js?v=5"></script>
 <script>
 // светлые секции: здесь базовая тема тёмная, поэтому переключаем класс light
 (function(){const s=[...document.querySelectorAll('[data-theme]')];const u=()=>{const m=innerHeight/2;let t='dark';for(const x of s){const r=x.getBoundingClientRect();if(r.top<m&&r.bottom>m)t=x.dataset.theme}document.body.classList.toggle('light',t==='light');document.body.classList.remove('dark')};addEventListener('scroll',u,{passive:true});u()})();
