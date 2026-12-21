@@ -64,9 +64,14 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;letter-spacing:-.035em;li
 .sil .sz{display:flex;align-items:flex-end;gap:12px;margin:10px 0 4px}
 .sil b{font:500 21px/1.05 var(--display);letter-spacing:-.03em}
 .sil .d{font-size:14px;line-height:1.42;opacity:.8}
-.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.fit .word{font-size:40px}
-@media (max-width:1100px){.sil{grid-template-columns:repeat(2,minmax(0,1fr))}.fit{grid-template-columns:minmax(0,1fr)}}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.fit .tile{min-height:320px}
+.fit .lockup svg{width:clamp(56px,6.4vw,92px);height:clamp(56px,6.4vw,92px);flex:none}
+.fit .word{font-size:clamp(40px,4.6vw,66px)}
+.lid{width:min(260px,80%);aspect-ratio:1;border-radius:20px;background:#0b0b0d;color:#e9e9e9;display:grid;place-items:center;box-shadow:0 40px 60px -40px rgba(0,0,0,.6)}
+.lid svg{width:44%;height:44%}
+@media (max-width:1100px){.sil{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.fit{grid-template-columns:minmax(0,1fr)}}
 
 /* знак из процесса */
 .proc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
@@ -259,11 +264,11 @@ body.dark .beam{opacity:1}
   </symbol>
   <!-- 2 · Фокус (основной): луч → линза → клин → точка записи внутри диска -->
   <!-- силуэты по эскизу заказчика 21.12: один цвет, без линий -->
-  <symbol id="s1" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M87.21 77.04A46 46 0 1 1 90.62 28.40L65.01 42.02A17 17 0 0 1 63.75 59.99ZM40.50 50.00a9.5 9.5 0 1 0 19.0 0a9.5 9.5 0 1 0 -19.0 0Z"/></symbol>
-  <symbol id="s2" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M87.21 77.04A46 46 0 1 1 90.62 28.40L61.48 43.90A13 13 0 1 0 60.52 57.64Z"/></symbol>
-  <symbol id="s3" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M76.17 74.10A41 41 0 1 1 79.20 30.75L56.24 42.96A15 15 0 0 1 55.14 58.82ZM34.50 50.00a8.5 8.5 0 1 0 17.0 0a8.5 8.5 0 1 0 -17.0 0ZM93.17 31.73A41 41 0 0 1 90.14 75.08L69.10 59.79A15 15 0 0 0 70.21 43.93Z"/></symbol>
-  <symbol id="s4" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M88.58 24.95A46 46 0 1 1 75.05 11.42L62.73 37.27ZM40.50 50.00a9.5 9.5 0 1 0 19.0 0a9.5 9.5 0 1 0 -19.0 0Z"/></symbol>
-  <symbol id="s5" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M62.5 94.27A46 46 0 1 0 37.5 94.27L37.5 50A12.5 12.5 0 0 1 62.5 50Z"/></symbol>
+  <symbol id="s1" viewBox="0 0 100 100"><path transform="translate(-3.42 -3.59) scale(1.070)" fill="currentColor" fill-rule="evenodd" d="M82.67 44.91A39 39 0 1 1 55.09 17.33L49.14 39.55A16 16 0 0 1 60.45 50.86ZM36.50 55.00a8.5 8.5 0 1 0 17.0 0a8.5 8.5 0 1 0 -17.0 0ZM62.85 6.16A52 52 0 0 1 93.84 37.15L63.60 45.25A21 21 0 0 0 54.75 36.40Z"/></symbol>
+  <symbol id="s2" viewBox="0 0 100 100"><path transform="translate(1.09 1.09) scale(0.978)" fill="currentColor" fill-rule="evenodd" d="M94.43 38.09A46 46 0 1 1 61.91 5.57L54.40 33.58A17 17 0 0 1 66.42 45.60ZM40.50 50.00a9.5 9.5 0 1 0 19.0 0a9.5 9.5 0 1 0 -19.0 0ZM66.66 7.12A46 46 0 0 1 92.88 33.34L69.40 39.63A22 22 0 0 0 60.37 30.60Z"/></symbol>
+  <symbol id="s3" viewBox="0 0 100 100"><path transform="translate(-9.60 -0.40) scale(1.100)" fill="currentColor" fill-rule="evenodd" d="M16.00 73.00a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM36.19 7.64A66 66 0 0 1 92.36 63.81L47.80 70.08A21 21 0 0 0 29.92 52.20Z"/></symbol>
+  <symbol id="s4" viewBox="0 0 100 100"><path transform="translate(-0.22 -0.22) scale(1.004)" fill="currentColor" fill-rule="evenodd" d="M24.83 72.91A41 41 0 0 1 82.81 14.93L60.89 36.85A10 10 0 0 0 46.75 50.99ZM17.19 85.07A41 41 0 0 0 75.17 27.09L53.25 49.01A10 10 0 0 1 39.11 63.15Z"/></symbol>
+  <symbol id="s5" viewBox="0 0 100 100"><path transform="translate(-5.49 -2.26) scale(1.161)" fill="currentColor" fill-rule="evenodd" d="M70.09 30.91L71.54 32.14L72.92 33.48L74.20 34.93L75.39 36.48L76.48 38.12L77.45 39.85L78.31 41.65L79.04 43.53L79.64 45.46L80.11 47.45L80.44 49.49L80.63 51.55L80.67 53.64L80.56 55.75L80.30 57.85L79.89 59.95L79.33 62.03L78.62 64.07L77.76 66.08L76.76 68.04L75.61 69.93L74.32 71.75L72.90 73.48L71.35 75.13L69.67 76.67L67.88 78.10L65.98 79.40L63.98 80.58L61.89 81.62L59.71 82.52L57.47 83.27L55.16 83.86L52.80 84.29L50.40 84.55L47.97 84.65L45.52 84.57L43.08 84.32L40.64 83.90L38.22 83.30L35.83 82.53L33.49 81.58L31.21 80.47L29.00 79.19L26.87 77.76L24.84 76.16L22.91 74.42L21.10 72.53L19.41 70.51L17.86 68.37L16.46 66.11L15.21 63.74L14.13 61.27L13.22 58.72L12.48 56.10L11.93 53.42L11.56 50.69L11.39 47.92L11.41 45.14L11.63 42.35L12.04 39.56L12.65 36.80L13.46 34.07L14.47 31.39L15.67 28.77L17.05 26.23L18.62 23.78L20.36 21.43L22.28 19.20L24.36 17.10L26.59 15.14L28.97 13.33L31.48 11.69L34.11 10.21L36.86 8.92L39.70 7.82L42.63 6.92L45.62 6.22L48.68 5.73L51.78 5.45L54.90 5.39L58.04 5.55L61.17 5.94L64.29 6.54L67.37 7.37L70.39 8.41L73.36 9.67L76.23 11.14L79.02 12.82L81.69 14.70L84.23 16.77ZM41.50 50.00a9.5 9.5 0 1 0 19.0 0a9.5 9.5 0 1 0 -19.0 0Z"/></symbol>
   <symbol id="mFocus" viewBox="0 0 100 100">
     <circle cx="50" cy="50" r="41" fill="none" stroke="currentColor" stroke-width="3.4"/>
     <line x1="98" y1="2" x2="78.5" y2="21.5" stroke="currentColor" stroke-width="3.4"/>
@@ -348,18 +353,19 @@ body.dark .beam{opacity:1}
     <div class="mono">02 — Знак</div>
     <div>
       <h3 id="silhouettes" style="font-size:clamp(30px,3.4vw,46px)">Силуэт: пять вариантов по эскизу</h3>
-      <p class="t" style="margin:14px 0 24px">Сплошной диск, отверстие и один вырез. Ни линий, ни мелких деталей, один цвет. Нажмите на знак, чтобы примерить его ниже.</p>
+      <p class="t" style="margin:14px 0 24px">Диск, отверстие, сектор. Одна или две сплошные фигуры, один цвет. Нажмите на знак, чтобы примерить его ниже.</p>
       <div class="sil" role="group" aria-label="Варианты знака">
-        <button type="button" data-mark="s1" aria-pressed="true"><svg class="big" aria-hidden="true"><use href="#s1"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s1"/></svg><svg style="width:16px;height:16px"><use href="#s1"/></svg></span><span class="mono">1 · по эскизу</span><b>Сектор</b><span class="d">Диск, отверстие и вырезанный сектор. Между отверстием и вырезом осталась тонкая перемычка, как на рисунке.</span></button>
-        <button type="button" data-mark="s2" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s2"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s2"/></svg><svg style="width:16px;height:16px"><use href="#s2"/></svg></span><span class="mono">2 · ещё проще</span><b>Проём</b><span class="d">Вырез доходит до отверстия, и весь знак становится одной фигурой. Самый простой из пяти.</span></button>
-        <button type="button" data-mark="s3" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s3"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s3"/></svg><svg style="width:16px;height:16px"><use href="#s3"/></svg></span><span class="mono">3 · сектор вынут</span><b>Осколок</b><span class="d">Сектор не исчез, а отошёл в сторону. Так же ведёт себя диск на сайте при прокрутке.</span></button>
-        <button type="button" data-mark="s4" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s4"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s4"/></svg><svg style="width:16px;height:16px"><use href="#s4"/></svg></span><span class="mono">4 · узкий вырез</span><b>Луч</b><span class="d">Вырез сужается к отверстию в точку: это луч лазера и место записи. Идея «Фокуса», но силуэтом.</span></button>
-        <button type="button" data-mark="s5" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s5"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s5"/></svg><svg style="width:16px;height:16px"><use href="#s5"/></svg></span><span class="mono">5 · диск и буква</span><b>Буква n</b><span class="d">Вырез смотрит вниз, и диск читается как первая буква названия nasteklo.</span></button>
+        <button type="button" data-mark="s1" aria-pressed="true"><svg class="big" aria-hidden="true"><use href="#s1"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s1"/></svg><svg style="width:16px;height:16px"><use href="#s1"/></svg></span><span class="mono">1 · ближе всего к эскизу</span><b>Выход</b><span class="d">Сектор отделён от диска и выходит за его край, как линии на эскизе. Запись уходит из стекла к зрителю.</span></button>
+        <button type="button" data-mark="s2" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s2"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s2"/></svg><svg style="width:16px;height:16px"><use href="#s2"/></svg></span><span class="mono">2 · целый круг</span><b>Сектор</b><span class="d">Тот же сектор, но внутри диска. Силуэт остаётся кругом, рисунок держится на одном разрезе.</span></button>
+        <button type="button" data-mark="s3" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s3"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s3"/></svg><svg style="width:16px;height:16px"><use href="#s3"/></svg></span><span class="mono">3 · самый простой</span><b>Точка и луч</b><span class="d">От диска остались только отверстие и сектор: источник и свет от него. Две фигуры, ничего лишнего.</span></button>
+        <button type="button" data-mark="s4" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s4"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s4"/></svg><svg style="width:16px;height:16px"><use href="#s4"/></svg></span><span class="mono">4 · половины со сдвигом</span><b>Разлом</b><span class="d">Диск разрезан по линии луча, половины сдвинуты. Тот же разлом, что на первом экране сайта.</span></button>
+        <button type="button" data-mark="s5" aria-pressed="false"><svg class="big" aria-hidden="true"><use href="#s5"/></svg><span class="sz" aria-hidden="true"><svg style="width:32px;height:32px"><use href="#s5"/></svg><svg style="width:16px;height:16px"><use href="#s5"/></svg></span><span class="mono">5 · одна фигура</span><b>Раковина</b><span class="d">Радиус плавно растёт по кругу и обрывается ступенью под углом луча. Как дорожка записи, которая разворачивается.</span></button>
       </div>
       <div class="fit" id="fit">
-        <div class="tile"><span class="mono">С названием</span><div class="lockup"><svg style="width:64px;height:64px"><use href="#s1"/></svg><span class="word">nasteklo</span></div></div>
-        <div class="tile black"><span class="mono">Инверсия</span><div class="lockup"><svg style="width:64px;height:64px"><use href="#s1"/></svg><span class="word">nasteklo</span></div></div>
-        <div class="tile black"><span class="mono">Гравировка на диске</span><svg data-face="glass" data-hole="15" data-mark="s1" style="width:min(300px,100%);height:auto;margin-top:22px"></svg></div>
+        <div class="tile"><span class="mono">С названием</span><div class="lockup"><svg><use href="#s1"/></svg><span class="word">nasteklo</span></div></div>
+        <div class="tile black"><span class="mono">Инверсия</span><div class="lockup"><svg><use href="#s1"/></svg><span class="word">nasteklo</span></div></div>
+        <div class="tile black"><span class="mono">Гравировка на диске</span><svg data-face="glass" data-hole="15" data-mark="s1" style="width:min(340px,100%);height:auto;margin-top:22px"></svg></div>
+        <div class="tile"><span class="mono">Крышка коробки</span><div class="lid"><svg><use href="#s1"/></svg></div></div>
       </div>
 
       <h3 style="font-size:34px;margin:72px 0 18px">Первый круг: «Фокус» и знаки из процесса</h3>
