@@ -81,7 +81,7 @@ canvas.matrix{image-rendering:pixelated;display:block}
 .scene .edge{border:1px solid rgba(205,220,255,.08)}
 .scene .edge::after{content:"";position:absolute;inset:calc(50% - var(--hole));border-radius:50%;border:1px solid rgba(205,220,255,.07)}
 .scene .edge.bottom{border-color:rgba(215,225,255,.32);box-shadow:0 0 40px rgba(122,92,255,.28)}
-.scene .streak{mix-blend-mode:screen;opacity:.95;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+:is(.scene,.flat) .streak{mix-blend-mode:screen;opacity:.95;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   background:conic-gradient(from var(--s,0deg),transparent 0deg 66deg,rgba(255,70,70,.85) 72deg,rgba(255,216,77,.85) 77deg,rgba(77,255,136,.85) 82deg,rgba(77,195,255,.85) 87deg,rgba(154,107,255,.85) 92deg,transparent 99deg 246deg,rgba(255,70,70,.6) 252deg,rgba(255,216,77,.6) 257deg,rgba(77,255,136,.6) 262deg,rgba(77,195,255,.6) 267deg,rgba(154,107,255,.6) 272deg,transparent 279deg),
   conic-gradient(from calc(var(--s,0deg) + 40deg),rgba(255,80,80,.16),rgba(255,220,80,.16),rgba(80,255,140,.16),rgba(80,200,255,.16),rgba(150,100,255,.16),rgba(255,80,80,.16))}
 .scene .rim{background:conic-gradient(from var(--l,0deg),rgba(255,255,255,.95) 0deg,rgba(255,255,255,.25) 25deg,transparent 70deg 150deg,rgba(255,255,255,.55) 180deg,rgba(255,255,255,.1) 205deg,transparent 250deg);
@@ -102,3 +102,11 @@ canvas.matrix{image-rendering:pixelated;display:block}
 .scene .tag{position:absolute;left:24px;top:20px;z-index:5;font:400 12px/1.5 var(--mono);color:#8d8c92}
 @media (max-width:640px){.scene{min-height:440px}.scene .p3d{width:88%}.scene .cap span+span{display:none}}
 @media (prefers-reduced-motion:reduce){.scene .rays3d::before{animation:none}}
+
+/* варианты рисунка записи */
+.flat{position:relative;width:min(430px,100%);aspect-ratio:1}
+.flat>*{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.flat .p{opacity:0;transition:opacity .5s}.flat .g,.flat .streak{transition:opacity .5s}
+.is-print .flat .p{opacity:1}.is-print .flat .g,.is-print .flat .streak{opacity:0}
+.scene .layer{transform-style:flat}
+.scene .layer>*{position:absolute;inset:0;border-radius:50%}

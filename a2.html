@@ -7,7 +7,7 @@
 <title>nasteklo — «Луч», итерация 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=6">
+<link rel="stylesheet" href="assets/base.css?v=8">
 <style>
 :root{
   --bg:#ffffff;--ink:#0b0b0c;--line:#0b0b0c;--muted:#76767a;--soft:#f2f2f0;--hair:rgba(11,11,12,.14);
@@ -89,6 +89,26 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;letter-spacing:-.035em;li
 .boxv .win{width:74%;aspect-ratio:1;border-radius:50%;background:#0b0b0d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);display:grid;place-items:center}
 .boxv .win .glass{width:92%}
 .boxv>svg{position:absolute;right:16px;top:16px;width:34px;height:34px;color:#e9e9e9}
+
+.subhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-top:72px}
+.subhead h3{font-size:clamp(30px,3.4vw,46px)}
+.vol{margin:26px 0 16px}
+.scene.vol .p3d{top:50%;width:min(470px,72%)}
+.scene .rng{position:absolute;left:24px;right:24px;bottom:20px;z-index:5;display:flex;gap:14px;align-items:center;justify-content:center;font:400 12px/1.3 var(--mono);color:#a3a2a8}
+.rng input{width:min(280px,40%);accent-color:var(--laser)}
+.tglrow{display:flex;justify-content:flex-end;margin-bottom:16px}
+.tgl{display:inline-flex;gap:2px;padding:4px;border-radius:99px;background:var(--soft)}
+.tgl button{border:0;background:none;color:inherit;font:500 14px/1 var(--body);padding:11px 16px;border-radius:99px;cursor:pointer}
+.tgl button[aria-pressed=true]{background:#0b0b0c;color:#fff}
+.tile.var{margin:0;background:#070708;color:#f1f0ec;transition:background-color .5s,color .5s;gap:24px;justify-content:space-between}
+.is-print .tile.var{background:var(--soft);color:#0b0b0c}
+.tile figcaption{width:100%}
+.tile figcaption h4{font-size:24px;font-weight:500;margin-bottom:8px}
+.tile figcaption p{font-size:15px;line-height:1.45;opacity:.8;max-width:46ch}
+.codes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.codes .tile{margin:0;gap:24px;justify-content:space-between}
+.codes .tile>svg{width:100%;height:auto;max-width:340px}
+@media (max-width:1000px){.codes{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== жидкое стекло (как в iOS) ===== */
 .lg{position:relative;isolation:isolate;background:rgba(255,255,255,.1);
@@ -265,7 +285,7 @@ body.dark .beam{opacity:1}
     <li><i></i><span><b>Инверсия:</b> сайт уходит в чёрное — там видно стекло и зелёный луч. Фиолетовый — только подсветка.</span></li>
     <li><i></i><span><b>Лучи из центра:</b> лазер и подсветка бьют из середины диска и проходят между осколками. Изделие показано «как в жизни» на чёрном.</span></li><li><i></i><span><b>Жидкое стекло</b> как в iOS: меню, кнопки, бургер на телефоне. Видео в секторах — в него можно провалиться.</span></li>
     <li><i></i><span><b>Без синего и советского.</b> Пластины матовые, без винтов; на телефоне диск крупный.</span></li>
-  </ul>
+  <li><i></i><span><b>Новое, 21 декабря:</b> пять рисунков записи (наложение, дуги, тонкие лучи, слои в объёме) и круглые коды. <a href="#variants">Смотреть</a></span></li></ul>
 </section>
 
 <!-- ================= БРЕНДБУК ================= -->
@@ -411,6 +431,28 @@ body.dark .beam{opacity:1}
           <p class="mono" style="text-align:center">знак на крышке — гравировка или тиснение одним цветом</p>
         </div>
       </div>
+
+      <div class="subhead" id="variants"><h3>Рисунок записи: пять вариантов</h3></div>
+      <p class="t">Гравировка везде на одном месте, меняется только рисунок данных. Все варианты можно записать на одном и том же диске, так что рисунок может стать приметой серии или отдельного заказа.</p>
+      <div class="scene vol" data-volume>
+        <span class="tag">Вариант 1 · сектора друг над другом, четыре слоя в объёме</span>
+        <label class="rng"><span>4 мм, как есть</span><input type="range" min="0" max="100" value="70" aria-label="Раздвинуть слои"><span>раздвинуть слои</span></label>
+      </div>
+      <div class="tglrow"><div class="tgl" data-print-toggle="vars"><button aria-pressed="true" data-m="glass">Стекло</button><button aria-pressed="false" data-m="print">Печать, 8 серых</button></div></div>
+      <div class="two vars" id="vars">
+        <figure class="tile var"><div class="flat" data-variant="overlap"></div><figcaption><h4>2. Наложение</h4><p>Сектора заходят друг на друга. На стекле нахлёст светлее, в печати темнее.</p></figcaption></figure>
+        <figure class="tile var"><div class="flat" data-variant="saturn"></div><figcaption><h4>3. Кольца Сатурна</h4><p>Дуги разной ширины и длины. Ни одна не замыкается, иначе диск снова станет похож на CD.</p></figcaption></figure>
+        <figure class="tile var"><div class="flat" data-variant="rays"></div><figcaption><h4>4. Тонкие и длинные</h4><p>Узкие сектора расходятся от центра, как лучи прожектора. Ближе всего к знаку.</p></figcaption></figure>
+        <figure class="tile var"><div class="flat" data-variant="mix"></div><figcaption><h4>5. Всё вместе</h4><p>Широкие сектора, дуги и лучи на одном диске. Самый богатый рисунок из пяти.</p></figcaption></figure>
+      </div>
+
+      <div class="subhead" id="codes"><h3>Круглые коды</h3></div>
+      <p class="t">У обычного QR три квадрата в углах: по ним камера понимает, где верх. Поэтому круглым его сделать можно, а центрально симметричным нельзя. Для полной симметрии нужен свой код и свой считыватель.</p>
+      <div class="codes">
+        <figure class="tile"><svg data-code="round" role="img" aria-label="Круглый QR-код на страницу проекта"></svg><figcaption><h4>Круглый QR</h4><p>Внутри обычный QR, точки по краям только дополняют его до круга. Это рабочая ссылка на страницу проекта: наведите камеру телефона прямо на экран.</p></figcaption></figure>
+        <figure class="tile"><svg data-code="disc" role="img" aria-label="Диск целиком как QR-код, отверстие в центре кода"></svg><figcaption><h4>Весь диск — код</h4><p>Отверстие приходится на центр QR. Запас на ошибки у этого кода самый большой, он переживает потерю середины. Ссылка та же.</p></figcaption></figure>
+        <figure class="tile black"><svg data-code="radial" role="img" aria-label="Центрально симметричный круговой код"></svg><figcaption><h4>Свой круговой код</h4><p>Симметричен полностью: номер диска записан четыре раза по кругу, и читать его можно под любым углом. Обычная камера его не поймёт, понадобится своя страница-считыватель.</p></figcaption></figure>
+      </div>
     </div>
   </div>
 
@@ -535,7 +577,8 @@ body.dark .beam{opacity:1}
 
 <script>window.GLASS_THEME={stroke:'var(--line)',body:'var(--disc-body)',texture:'pale'};</script>
 <script src="assets/glass.js?v=6"></script>
-<script src="assets/product.js?v=2"></script>
+<script src="assets/qr.js?v=1"></script>
+<script src="assets/product.js?v=4"></script>
 <script>
 if(location.hash==='#menu')document.body.classList.add('menu');   // открыть меню сразу — для показа
 /* жидкое стекло: карта смещения для скруглённого прямоугольника — у края стекло преломляет и чуть увеличивает фон */
