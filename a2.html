@@ -72,6 +72,13 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;letter-spacing:-.035em;li
 .fit .word{font-size:clamp(40px,4.6vw,66px)}
 .lid{width:min(260px,80%);aspect-ratio:1;border-radius:20px;background:#0b0b0d;color:#e9e9e9;display:grid;place-items:center;box-shadow:0 40px 60px -40px rgba(0,0,0,.6)}
 .lid svg{width:44%;height:44%}
+.lid.named{align-content:center;gap:16px}
+.lid.named svg{width:92px;height:92px}
+.lid.named .word{font-size:34px;line-height:1}
+.fit .crop{padding:0;aspect-ratio:1;min-height:0}
+.fit .crop svg{width:100%;height:100%;display:block}
+.fit .crop>.mono{z-index:1;left:14px;top:12px;padding:8px 12px;border-radius:99px;background:#0b0b0d}
+.tile:has(.lid),.tile:has(.print-svg){padding-top:60px;padding-bottom:40px}
 @media (max-width:760px){.sil{grid-template-columns:minmax(0,1fr)}.sil button{flex-direction:row;align-items:center}.sil .pic{flex:0 0 96px;flex-direction:column;align-items:flex-start}.sil .big{width:96px}}
 @media (max-width:760px){.fit{grid-template-columns:minmax(0,1fr)}}
 
@@ -126,10 +133,10 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;letter-spacing:-.035em;li
 .tile figcaption{width:100%}
 .tile figcaption h4{font-size:24px;font-weight:500;margin-bottom:8px}
 .tile figcaption p{font-size:15px;line-height:1.45;opacity:.8;max-width:46ch}
-.codes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
 .codes .tile{margin:0;gap:24px;justify-content:space-between}
 .codes .tile>svg{width:100%;height:auto;max-width:340px}
-@media (max-width:1000px){.codes{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.codes{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== жидкое стекло (как в iOS) ===== */
 .lg{position:relative;isolation:isolate;background:rgba(255,255,255,.1);
@@ -360,10 +367,14 @@ body.dark .beam{opacity:1}
         <button type="button" data-mark="s3" aria-pressed="false"><span class="pic" aria-hidden="true"><svg class="big"><use href="#s3"/></svg><span class="sz"><svg style="width:32px;height:32px"><use href="#s3"/></svg><svg style="width:16px;height:16px"><use href="#s3"/></svg></span></span><span class="tx"><span class="mono">3</span><b>Инверсия</b><span class="d">Один сектор: внутри диска светлый, снаружи тёмный. Так же сайт переходит из белого в чёрный.</span></span></button>
       </div>
       <div class="fit" id="fit">
-        <div class="tile"><span class="mono">С названием</span><div class="lockup"><svg><use href="#s1"/></svg><span class="word">nasteklo</span></div></div>
-        <div class="tile black"><span class="mono">На чёрном</span><div class="lockup"><svg><use href="#s1"/></svg><span class="word">nasteklo</span></div></div>
-        <div class="tile black"><span class="mono">Гравировка на диске</span><svg data-face="glass" data-hole="15" data-mark="s1" style="width:min(340px,100%);height:auto;margin-top:22px"></svg></div>
+        <div class="tile"><span class="mono">Латиница</span><div class="lockup"><svg><use href="#s1"/></svg><span class="word">nasteklo</span></div></div>
+        <div class="tile black"><span class="mono">Латиница · на чёрном</span><div class="lockup"><svg><use href="#s1"/></svg><span class="word">nasteklo</span></div></div>
+        <div class="tile"><span class="mono">Кириллица</span><div class="lockup"><svg><use href="#s1"/></svg><span class="word">настекло</span></div></div>
+        <div class="tile black"><span class="mono">Кириллица · на чёрном</span><div class="lockup"><svg><use href="#s1"/></svg><span class="word">настекло</span></div></div>
+        <div class="tile black crop"><span class="mono">Гравировка на диске · латиница</span><svg data-face="glass" data-hole="15" data-mark="s1" data-view="-102 -84 112 112"></svg></div>
+        <div class="tile black crop"><span class="mono">Гравировка на диске · кириллица</span><svg data-face="glass" data-hole="15" data-mark="s1" data-lang="ru" data-view="-102 -84 112 112"></svg></div>
         <div class="tile"><span class="mono">Крышка коробки</span><div class="lid"><svg><use href="#s1"/></svg></div></div>
+        <div class="tile"><span class="mono">Крышка с названием</span><div class="lid named"><svg><use href="#s1"/></svg><span class="word">настекло</span></div></div>
       </div>
 
       <h3 style="font-size:34px;margin:72px 0 18px">Первый круг: «Фокус» и знаки из процесса</h3>
@@ -487,11 +498,10 @@ body.dark .beam{opacity:1}
       </div>
 
       <div class="subhead" id="codes"><h3>Круглые коды</h3></div>
-      <p class="t">У обычного QR три квадрата в углах: по ним камера понимает, где верх. Поэтому круглым его сделать можно, а центрально симметричным нельзя. Для полной симметрии нужен свой код и свой считыватель.</p>
+      <p class="t">QR можно сделать круглым, и он останется рабочим. Три квадрата в углах сохраняются: по ним камера понимает, где у кода верх.</p>
       <div class="codes">
         <figure class="tile"><svg data-code="round" role="img" aria-label="Круглый QR-код на страницу проекта"></svg><figcaption><h4>Круглый QR</h4><p>Внутри обычный QR, точки по краям только дополняют его до круга. Это рабочая ссылка на страницу проекта: наведите камеру телефона прямо на экран.</p></figcaption></figure>
         <figure class="tile"><svg data-code="disc" role="img" aria-label="Диск целиком как QR-код, отверстие в центре кода"></svg><figcaption><h4>Весь диск — код</h4><p>Отверстие приходится на центр QR. Запас на ошибки у этого кода самый большой, он переживает потерю середины. Ссылка та же.</p></figcaption></figure>
-        <figure class="tile black"><svg data-code="radial" role="img" aria-label="Центрально симметричный круговой код"></svg><figcaption><h4>Свой круговой код</h4><p>Симметричен полностью: номер диска записан четыре раза по кругу, и читать его можно под любым углом. Обычная камера его не поймёт, понадобится своя страница-считыватель.</p></figcaption></figure>
       </div>
     </div>
   </div>
@@ -618,7 +628,7 @@ body.dark .beam{opacity:1}
 <script>window.GLASS_THEME={stroke:'var(--line)',body:'var(--disc-body)',texture:'pale'};</script>
 <script src="assets/glass.js?v=6"></script>
 <script src="assets/qr.js?v=1"></script>
-<script src="assets/product.js?v=5"></script>
+<script src="assets/product.js?v=6"></script>
 <script>
 document.querySelector('.sil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id='#'+b.dataset.mark;
   document.querySelectorAll('.sil button').forEach(x=>x.setAttribute('aria-pressed',x===b));

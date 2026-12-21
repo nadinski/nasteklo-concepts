@@ -63,22 +63,6 @@
     for (const [a, b] of [[0, 0], [N - 7, 0], [0, N - 7]]) { const cx = (a + 3.5 - h) * m, cy = (b + 3.5 - h) * m; for (const k of [3.5, 2.5, 1.5]) d += `M${f2(cx - k * m)},${f2(cy - k * m)}h${f2(2 * k * m)}v${f2(2 * k * m)}h${f2(-2 * k * m)}z`; }   // метки только квадратные: с круглыми декодер код не находит
     return d;   // fill-rule: evenodd
   }
-  /* свой круговой код: 24 бита номера + CRC-16, пять колец по 8 ячеек в четверти, рисунок повторён 4 раза —
-     поэтому он центрально симметричен и читается под любым углом. Нужен свой считыватель. */
-  // байты перед отрисовкой складываются с маской, чтобы рисунок не был пустым
-  const crc16 = b => { let c = 0xffff; for (const v of b) { c ^= v << 8; for (let k = 0; k < 8; k++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xffff : (c << 1) & 0xffff; } return c; };
-  function radialBits(id) { const b = [id >> 16 & 255, id >> 8 & 255, id & 255], c = crc16(b); return [...b, c >> 8, c & 255].map((v, i) => (v ^ [0xb5, 0x6a, 0xd3, 0x4d, 0x96][i]).toString(2).padStart(8, '0')).join(''); }
-  function radialCode(svg, id, r0, step, w, color) {
-    const bits = radialBits(id), A = 360 / 32;
-    for (let k = 0; k < 5; k++) {
-      const r = r0 + k * step, row = bits.slice(k * 8, k * 8 + 8).repeat(4), cap = w / 2 / r * 180 / Math.PI;
-      if (!row.includes('0')) { el('circle', { r, fill: 'none', stroke: color, 'stroke-width': w }, svg); continue; }
-      const st = row.indexOf('0');
-      for (let i = 0; i < 32; i++) { const q = (st + i) % 32; if (row[q] !== '1') continue; let n = 1; while (i + n < 32 && row[(q + n) % 32] === '1') n++;
-        const [x0, y0] = pt(r, q * A + cap + .8), [x1, y1] = pt(r, (q + n) * A - cap - .8);
-        el('path', { d: `M${f2(x0)},${f2(y0)}A${r},${r} 0 ${n * A > 180 ? 1 : 0} 1 ${f2(x1)},${f2(y1)}`, fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linecap': 'round' }, svg); i += n - 1; }
-    }
-  }
   function code(svg) {
     const kind = svg.dataset.code; svg.setAttribute('viewBox', '-104 -104 208 208');
     if (kind === 'round') { const M = NAS_QR.m, m = 200 / (M.length * Math.SQRT2 + 5); el('path', { d: roundQR(M, m, 100, 2, 0), 'fill-rule': 'evenodd', fill: '#0b0b0c' }, svg); }
@@ -87,14 +71,13 @@
       el('path', { d: `M100,0A100,100 0 1 0 -100,0A100,100 0 1 0 100,0Z` + dot(0, 0, H), 'fill-rule': 'evenodd', fill: '#fff', stroke: '#b6b6b6', 'stroke-width': .7 }, svg);
       el('path', { d: roundQR(M, m, 96, 2, H), 'fill-rule': 'evenodd', fill: '#0b0b0c' }, svg);
     }
-    if (kind === 'radial') { radialCode(svg, 1, 40, 13, 7.5, '#f1f0ec'); const u = el('use', { href: '#mFocus', x: -17, y: -17, width: 34, height: 34 }, svg); u.style.color = '#f1f0ec'; }
   }
 
   let uid = 0;
   function face(svg, mode, hole, variant, D, bare) {
     D = D || VARS[variant || 'base'];
     const id = 'pf' + (++uid), glass = mode === 'glass', H = holeR(hole);
-    svg.setAttribute('viewBox', '-104 -104 208 208');
+    svg.setAttribute('viewBox', svg.dataset.view || '-104 -104 208 208');
     const defs = el('defs', {}, svg);
     const ring = r => `M${r},0A${r},${r} 0 1 0 ${-r},0A${r},${r} 0 1 0 ${r},0Z`;
     // тело диска
@@ -120,21 +103,16 @@
     }
     if (!bare) engrave();
     function engrave() {
+    const ru = svg.dataset.lang === 'ru';
     // гравировка: всё ровно, по одной вертикали слева
     const ink = glass ? 'rgba(238,243,255,.9)' : '#000', ink2 = glass ? 'rgba(238,243,255,.62)' : '#494949';
-    let gg = svg;
-    if (glass) {
-      const fl = el('filter', { id: id + 'f', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
-      el('feGaussianBlur', { stdDeviation: .5, result: 'b' }, fl);
-      const m = el('feMerge', {}, fl); el('feMergeNode', { in: 'b' }, m); el('feMergeNode', { in: 'SourceGraphic' }, m);
-      gg = el('g', { filter: `url(#${id}f)` }, svg);
-    }
+    const gg = svg;   // без свечения: фильтр размывал мелкие буквы
     const [bx0, by0] = pt(99, BEAM), [bx1, by1] = pt(H + 4, BEAM);
     el('line', { x1: f2(bx0), y1: f2(by0), x2: f2(bx1), y2: f2(by1), stroke: ink, 'stroke-width': .7 }, gg);
     el('circle', { cx: f2(bx1), cy: f2(by1), r: 1.5, fill: ink }, gg);
     const u = el('use', { href: '#' + (svg.dataset.mark || 'mFocus'), x: -66, y: -61.4, width: 10.5, height: 10.5 }, gg); u.style.color = ink;
     const T = (x, y, s, w, t, c, fam) => el('text', { x, y, 'font-size': s, 'font-weight': w, 'font-family': fam || 'Inter Tight', 'letter-spacing': fam ? .1 : -s * .035, fill: c }, gg, t);
-    T(-53, -52.6, 9, 500, 'nasteklo', ink);
+    T(-53, -52.6, 9, 500, ru ? 'настекло' : 'nasteklo', ink);
     T(-66, -38.5, 6.3, 500, 'Вид на Нотр-Дам', ink);
     T(-66, -31, 6.3, 500, 'и остров Сите', ink);
     T(-66, -24.6, 3.4, 400, 'К. КУЗНЕЦОВ · 1926', ink2, 'IBM Plex Mono');
